@@ -1,0 +1,60 @@
+.home-hero .hero-swiper {
+  position: absolute;
+  inset: 0;
+}
+
+.home-hero .swiper-slide {
+  overflow: hidden;
+}
+
+.home-hero .hero-bg {
+  transform: translate(calc((var(--x) - 50%) * -.025), calc((var(--y) - 50%) * -.02)) scale(1.09);
+  transition: transform 1.2s ease;
+  will-change: transform;
+}
+
+.home-hero .swiper-slide-active .hero-bg {
+  transform: translate(calc((var(--x) - 50%) * -.025), calc((var(--y) - 50%) * -.02)) scale(1.06);
+}
+
+.home-hero .hero-index {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.home-hero .hero-index b,
+.home-hero .hero-index small {
+  font: inherit;
+}
+
+.home-hero .hero-index b {
+  font-weight: 700;
+}
+
+.home-hero .hero-index span {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: #ffffff42;
+}
+
+.home-hero .hero-index span i {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  transform-origin: top;
+  animation: hero-progress 5s linear forwards;
+}
+
+@keyframes hero-progress {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-hero .hero-bg { transition: opacity .2s ease; }
+  .home-hero .hero-index span i { animation: none; }
+}

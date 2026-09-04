@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    ports: ["5432:5432"]
+    environment:
+      POSTGRES_DB: stay
+      POSTGRES_USER: stay
+      POSTGRES_PASSWORD: stay
+    volumes: [stay_data:/var/lib/postgresql/data]
+    healthcheck: {test: ["CMD-SHELL", "pg_isready -U stay"], interval: 5s, timeout: 5s, retries: 10}
+  web:
+    build: .
+    restart: unless-stopped
+    ports: ["3000:3000"]
+    environment:
+      DATABASE_URL: postgresql://stay:stay@db:5432/stay?schema=public
+      AUTH_SECRET: ${AUTH_SECRET:-change-this-in-production}
+    depends_on: {db: {condition: service_healthy}}
+    command: sh -c "npx prisma db push && node server.js"
+volumes: {stay_data: {}}
