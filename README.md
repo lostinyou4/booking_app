@@ -13,13 +13,18 @@ npm run db:seed
 npm run dev
 ```
 
-`.env`의 `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `ADMIN_NAME`으로 최초 관리자 계정을 지정합니다. `npm run db:seed`를 실행하면 해당 이메일의 계정이 관리자(`ADMIN`)로 생성되고, 이미 존재하는 계정이면 관리자 역할로 승격됩니다. 운영 환경에서는 예시 비밀번호를 반드시 변경하세요.
+`.env`에 두 가지를 직접 채웁니다.
+
+- `AUTH_SECRET`: 로그인 토큰 서명 키. `node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"`로 만든 값을 넣습니다. 운영 모드에서는 32자 미만이거나 예시 값이면 서버가 시작을 거부합니다. 바꾸면 기존 로그인은 모두 풀립니다.
+- `ADMIN_EMAIL`, `ADMIN_PASSWORD`(12자 이상), `ADMIN_NAME`: `npm run db:seed`가 이 계정을 관리자(`ADMIN`)로 만들거나 승격하고, 비밀번호를 이 값으로 맞춥니다. 관리자 비밀번호를 바꿀 때도 값을 고친 뒤 seed를 다시 실행하면 됩니다.
+
+로그인은 같은 IP·이메일 조합이 15분에 5번, 한 이메일이 15분에 20번 실패하면 잠시 막힙니다.
 
 `http://localhost:3000`에서 확인합니다. 예약은 회원가입/로그인 후 가능하며, 중복 날짜는 API에서 검증합니다.
 
 ## 전체 Docker 배포
 
-운영 환경에서 충분히 긴 `AUTH_SECRET`을 설정한 뒤 실행합니다.
+운영 환경에서는 `.env`에 새 `AUTH_SECRET`과 관리자 값을 넣은 뒤 실행합니다.
 
 ```bash
 docker compose up --build -d

@@ -1,23 +1,24 @@
 import { NextResponse } from 'next/server';
 import { db } from '@/lib/db';
 import { getSession } from '@/lib/auth';
-export async function GET() {
-  const s = await getSession();
+import { fail, readBody, route } from '@/lib/api';
+import { publicFaq } from '@/lib/faq';
+import { faqCreateSchema } from '@/lib/validation';
+
+export const GET = route(async () => {
+  const session = await getSession();
   const items = await db.faq.findMany({ orderBy: { createdAt: 'desc' } });
-  return NextResponse.json(
-    items.map((item) => ({
-      ...item,
-      canEdit: !!s && (s.role === 'ADMIN' || item.userId === s.id),
-      canAnswer: s?.role === 'ADMIN',
-    })),
-  );
-}
-export async function POST(req: Request) {
-  const s = await getSession();
-  if (!s) return NextResponse.json({ error: '로그인이 필요합니다.' }, { status: 401 });
-  const { title, category } = await req.json();
+  return NextResponse.json(items.map((item) => publicFaq(item, session)));
+});
+
+export const POST = route(async (req: Request) => {
+  const session = await getSession();
+  if (!session) return fail('로그인이 필요합니다.', 401);
+  const input = await readBody(req, faqCreateSchema);
+  if ('error' in input) return fail(input.error, 400);
+
   const item = await db.faq.create({
-    data: { title, content: '답변을 준비 중입니다.', category, userId: s.id },
+    data: { ...input.data, content: '답변을 준비 중입니다.', userId: session.id },
   });
-  return NextResponse.json({ ...item, canEdit: true, canAnswer: s.role === 'ADMIN' }, { status: 201 });
-}
+  return NextResponse.json(publicFaq(item, session), { status: 201 });
+});

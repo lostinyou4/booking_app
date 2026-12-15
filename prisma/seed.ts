@@ -1,22 +1,31 @@
 import { PrismaClient } from '@prisma/client';
 import bcrypt from 'bcryptjs';
+
 const db = new PrismaClient();
-async function main() {
-  const adminEmail = process.env.ADMIN_EMAIL,
-    adminPassword = process.env.ADMIN_PASSWORD;
-  if (adminEmail && adminPassword) {
-    if (adminPassword.length < 8) throw new Error('ADMIN_PASSWORD는 8자 이상이어야 합니다.');
-    await db.user.upsert({
-      where: { email: adminEmail },
-      update: { role: 'ADMIN' },
-      create: {
-        email: adminEmail,
-        name: process.env.ADMIN_NAME || '관리자',
-        password: await bcrypt.hash(adminPassword, 12),
-        role: 'ADMIN',
-      },
-    });
+
+// passwords that have been published in this repository's examples: never accepted for the admin
+const PUBLIC_PASSWORDS = new Set(['adminexam', 'change-me', 'password', 'admin1234']);
+
+/** The admin account named in .env. Running the seed again sets its password to ADMIN_PASSWORD, which is also
+ *  how the admin password is changed. */
+async function seedAdmin() {
+  const email = process.env.ADMIN_EMAIL?.trim().toLowerCase();
+  const password = process.env.ADMIN_PASSWORD ?? '';
+  if (!email || !password) return console.log('ADMIN_EMAIL / ADMIN_PASSWORD not set: admin account skipped');
+  if (password.length < 12 || PUBLIC_PASSWORDS.has(password)) {
+    throw new Error('ADMIN_PASSWORD must be 12+ characters and not an example value.');
   }
+  const hash = await bcrypt.hash(password, 12);
+  await db.user.upsert({
+    where: { email },
+    update: { role: 'ADMIN', password: hash },
+    create: { email, name: process.env.ADMIN_NAME || '관리자', password: hash, role: 'ADMIN' },
+  });
+  console.log(`admin account ready: ${email}`);
+}
+
+async function main() {
+  await seedAdmin();
   const rooms = [
     {
       slug: 'forest-suite',
@@ -62,4 +71,10 @@ async function main() {
     ])
       await db.faq.create({ data: faq });
 }
-main().finally(() => db.$disconnect());
+
+main()
+  .catch((error) => {
+    console.error(error);
+    process.exitCode = 1;
+  })
+  .finally(() => db.$disconnect());
