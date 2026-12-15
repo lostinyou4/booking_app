@@ -1,1 +1,44 @@
-{"name":"soop-stay","private":true,"scripts":{"dev":"next dev","build":"prisma generate && next build","start":"next start","db:push":"prisma db push","db:seed":"tsx prisma/seed.ts"},"dependencies":{"@prisma/client":"^6.8.2","bcryptjs":"^3.0.2","date-fns":"^4.4.0","jose":"^6.0.11","lucide-react":"^0.468.0","next":"^15.3.2","react":"^19.0.0","react-day-picker":"^10.0.1","react-dom":"^19.0.0","swiper":"^14.2.0"},"devDependencies":{"@types/node":"^22.15.3","@types/react":"^19.1.2","prisma":"^6.8.2","tsx":"^4.19.4","typescript":"^5.8.3"}}
+{
+  "name": "soop-stay",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "prisma generate && next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "db:push": "prisma db push",
+    "db:seed": "prisma db seed",
+    "db:faqs": "tsx prisma/seed.ts --faqs"
+  },
+  "prisma": {
+    "seed": "tsx prisma/seed.ts"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.19.3",
+    "bcryptjs": "^3.0.2",
+    "date-fns": "^4.4.0",
+    "jose": "^6.0.11",
+    "lucide-react": "^0.468.0",
+    "next": "^15.5.29",
+    "react": "^19.0.0",
+    "react-day-picker": "^10.0.1",
+    "react-dom": "^19.0.0",
+    "swiper": "^14.2.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3.3.7",
+    "@types/node": "^22.15.3",
+    "@types/react": "^19.1.2",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^15.5.29",
+    "prettier": "^3.10.3",
+    "prisma": "^6.19.3",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3",
+    "vitest": "^4.1.12"
+  }
+}
