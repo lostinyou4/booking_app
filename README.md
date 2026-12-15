@@ -22,16 +22,17 @@ npm run dev
 
 `http://localhost:3000`에서 확인합니다. 예약은 회원가입/로그인 후 가능하며, 중복 날짜는 API에서 검증합니다.
 
-## 전체 Docker 배포
+## Docker로 실행
 
-운영 환경에서는 `.env`에 새 `AUTH_SECRET`과 관리자 값을 넣은 뒤 실행합니다.
+`.env`에 `AUTH_SECRET`과 `ADMIN_*` 값을 넣은 뒤 실행합니다. `AUTH_SECRET`이 없으면 compose가 시작하지 않습니다.
 
 ```bash
 docker compose up --build -d
-docker compose exec web npx prisma db seed
 ```
 
-Railway/Render/Fly.io 등에서는 PostgreSQL을 연결하고 `DATABASE_URL`, `AUTH_SECRET`을 설정하면 됩니다. 빌드는 `npm run build`, 시작은 `npm start`, 최초 배포 시 `npx prisma db push`를 실행하세요.
+`migrate` 서비스가 테이블을 맞추고(`prisma db push`) seed로 객실과 관리자 계정을 만든 뒤 끝나면, 그다음에 `web`이 뜹니다. DB 포트 5432는 이 컴퓨터에서만 열립니다. 운영 모드의 로그인 쿠키는 HTTPS 전용(Secure)이라, `localhost`가 아닌 주소로 서비스할 때는 HTTPS 뒤에 두세요.
+
+다른 호스팅(Railway, Render, Fly.io 등)에서는 이 Dockerfile을 그대로 쓰거나, PostgreSQL을 연결하고 `DATABASE_URL`, `AUTH_SECRET`을 설정한 뒤 `npm run build`, 최초 1회 `npx prisma db push && npm run db:seed`, 시작은 `node .next/standalone/server.js`로 합니다. 이때 `public`과 `.next/static`을 standalone 폴더로 복사해야 합니다(Dockerfile 참고).
 
 ## 구현 범위
 

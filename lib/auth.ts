@@ -38,6 +38,9 @@ function secret() {
   return key;
 }
 
+/** Throws when AUTH_SECRET is not fit for production; instrumentation.ts runs it when the server starts. */
+export const assertAuthSecret = () => void secret();
+
 /** A signed session token that carries only the user id; everything else is read from the database. */
 export async function signSession(userId: string) {
   return new SignJWT({})

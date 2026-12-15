@@ -1,21 +1,36 @@
+# Values come from .env next to this file: AUTH_SECRET is required, ADMIN_* create the admin account.
 services:
   db:
     image: postgres:16-alpine
     restart: unless-stopped
-    ports: ['5432:5432']
+    ports: ['127.0.0.1:5432:5432'] # this machine only
     environment:
       POSTGRES_DB: stay
       POSTGRES_USER: stay
       POSTGRES_PASSWORD: stay
     volumes: [stay_data:/var/lib/postgresql/data]
     healthcheck: { test: ['CMD-SHELL', 'pg_isready -U stay'], interval: 5s, timeout: 5s, retries: 10 }
+
+  # Brings the tables up to date and runs the seed, then exits; web starts only if it succeeded.
+  migrate:
+    build: { context: ., target: builder }
+    environment:
+      DATABASE_URL: postgresql://stay:stay@db:5432/stay?schema=public
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      ADMIN_NAME: ${ADMIN_NAME:-관리자}
+    depends_on: { db: { condition: service_healthy } }
+    command: sh -c "npx prisma db push --skip-generate && npx prisma db seed"
+
   web:
-    build: .
+    build: { context: ., target: runner }
     restart: unless-stopped
     ports: ['3000:3000']
     environment:
       DATABASE_URL: postgresql://stay:stay@db:5432/stay?schema=public
-      AUTH_SECRET: ${AUTH_SECRET:-change-this-in-production}
-    depends_on: { db: { condition: service_healthy } }
-    command: sh -c "npx prisma db push && node server.js"
+      AUTH_SECRET: ${AUTH_SECRET:?set AUTH_SECRET in .env (see .env.example)}
+    depends_on:
+      db: { condition: service_healthy }
+      migrate: { condition: service_completed_successfully }
+
 volumes: { stay_data: {} }
