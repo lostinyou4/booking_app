@@ -1,6 +1,9 @@
+import type { Metadata } from 'next';
 import Header from '@/components/Header';
 import Link from 'next/link';
 import { CONTACT } from '@/lib/site';
+
+export const metadata: Metadata = { title: '계정 찾기' };
 
 // No mail service is connected yet, so this page says how to get help instead of pretending to send a mail.
 export default function Recover() {

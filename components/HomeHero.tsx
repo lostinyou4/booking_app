@@ -1,8 +1,8 @@
 'use client';
 
 import Link from 'next/link';
-import { ArrowDown, ArrowUpRight } from 'lucide-react';
-import { useRef, useState } from 'react';
+import { ArrowDown, ArrowUpRight, Pause, Play } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
 import { Autoplay } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import type { Swiper as SwiperInstance } from 'swiper';
@@ -18,6 +18,22 @@ export default function HomeHero() {
   const ref = useRef<HTMLElement>(null);
   const swiperRef = useRef<SwiperInstance | null>(null);
   const [activeSlide, setActiveSlide] = useState(0);
+  const [playing, setPlaying] = useState(true);
+
+  useEffect(() => {
+    // people who ask their system for less motion get a still photo until they press play
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    swiperRef.current?.autoplay.stop();
+    setPlaying(false);
+  }, []);
+
+  function togglePlay() {
+    const autoplay = swiperRef.current?.autoplay;
+    if (!autoplay) return;
+    if (playing) autoplay.stop();
+    else autoplay.start();
+    setPlaying(!playing);
+  }
 
   function move(e: React.MouseEvent) {
     const el = ref.current;
@@ -73,9 +89,18 @@ export default function HomeHero() {
       >
         <b>{String(activeSlide + 1).padStart(2, '0')}</b>
         <span aria-hidden="true">
-          <i key={activeSlide} />
+          {/* restarts with the slide and with play, so the bar matches the autoplay timer */}
+          <i key={`${activeSlide}-${playing}`} className={playing ? undefined : 'is-paused'} />
         </span>
         <small>{String(slides.length).padStart(2, '0')}</small>
+      </button>
+      <button
+        type="button"
+        className="hero-play"
+        onClick={togglePlay}
+        aria-label={playing ? '슬라이드 자동 넘김 멈추기' : '슬라이드 자동 넘김 다시 시작'}
+      >
+        {playing ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}
       </button>
       <div className="scroll">
         <ArrowDown /> SCROLL TO EXPLORE

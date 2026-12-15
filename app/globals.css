@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Noto+Sans+KR:wght@300;400;500;600&family=Playfair+Display:ital,wght@1,500&display=swap');
-
 .modal-backdrop {
   position: fixed;
   inset: 0;
@@ -206,9 +204,21 @@
 }
 
 .select-menu button:hover,
-.select-menu button[aria-selected='true'] {
+.select-menu button[aria-selected='true'],
+.select-menu button.is-active {
   background: #edf0eb;
   color: var(--ink);
+}
+
+/* the option the arrow keys are on */
+.select-menu button.is-active {
+  box-shadow: inset 2px 0 0 var(--moss);
+}
+
+.custom-select > button:focus-visible,
+.date-trigger:focus-visible {
+  outline: 2px solid var(--moss);
+  outline-offset: 2px;
 }
 
 .select-menu svg {
@@ -408,7 +418,7 @@
   --paper: #f4f1ea;
   --moss: #566458;
   --line: #cbc9c0;
-  --serif: 'Playfair Display', serif;
+  --serif: var(--font-playfair), serif;
 }
 
 * {
@@ -423,7 +433,7 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font-family: 'DM Sans', 'Noto Sans KR', sans-serif;
+  font-family: var(--font-dm-sans), var(--font-noto-kr), sans-serif;
 }
 
 a {
@@ -520,7 +530,7 @@ textarea {
 .hero-bg {
   position: absolute;
   inset: -3%;
-  background: url('/images/hero.png') center/cover;
+  background: url('/images/hero.webp') center/cover;
   transform: translate(calc((var(--x) - 50%) * -0.025), calc((var(--y) - 50%) * -0.02)) scale(1.06);
   transition: transform 0.25s ease-out;
 }
@@ -668,7 +678,7 @@ textarea {
 
 .photo {
   height: 100%;
-  background: url('/images/hero.png') center/cover;
+  background: url('/images/hero.webp') center/cover;
 }
 
 .main-photo {
@@ -762,7 +772,7 @@ textarea {
 }
 
 .room-img {
-  background: url('/images/hero.png') center/cover;
+  background: url('/images/hero.webp') center/cover;
   position: relative;
 }
 
@@ -885,7 +895,7 @@ textarea {
 
 .aside-photo {
   height: 280px;
-  background: url('/images/hero.png') 75% center/cover;
+  background: url('/images/hero.webp') 75% center/cover;
   margin-bottom: 35px;
 }
 
@@ -1047,7 +1057,7 @@ textarea {
 }
 
 .booking-thumb {
-  background: url('/images/hero.png') 78% center/cover;
+  background: url('/images/hero.webp') 78% center/cover;
   height: 170px;
 }
 
@@ -1087,7 +1097,7 @@ textarea {
 .auth-visual {
   background:
     linear-gradient(#0002, #0004),
-    url('/images/hero.png') 72% center/cover;
+    url('/images/hero.webp') 72% center/cover;
   display: flex;
   align-items: flex-end;
   padding: 55px;

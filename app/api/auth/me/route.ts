@@ -1,7 +1,9 @@
 import { NextResponse } from 'next/server';
 import { getSession } from '@/lib/auth';
-export async function GET() {
+import { route } from '@/lib/api';
+
+// Logged out is an answer, not an error: 200 with authenticated false, so browsers do not log a failed request.
+export const GET = route(async () => {
   const session = await getSession();
-  if (!session) return NextResponse.json({ authenticated: false }, { status: 401 });
-  return NextResponse.json({ authenticated: true, user: session });
-}
+  return NextResponse.json(session ? { authenticated: true, user: session } : { authenticated: false });
+});

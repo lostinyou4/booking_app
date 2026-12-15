@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import PageHero from '@/components/PageHero';
@@ -7,6 +8,8 @@ import { db } from '@/lib/db';
 import { loginHref } from '@/lib/safe-next';
 import { formatDay, guestCanCancel, nightsBetween, parseDay, toDay, todayInKorea, won } from '@/lib/stay';
 import Link from 'next/link';
+
+export const metadata: Metadata = { title: '마이페이지', robots: { index: false } };
 
 const STATUS = { PENDING: '확인 중', CONFIRMED: '예약 확정', CANCELLED: '취소됨' } as const;
 

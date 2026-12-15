@@ -1,6 +1,9 @@
+import type { Metadata } from 'next';
 import Header from '@/components/Header';
 import AuthForm from '@/components/AuthForm';
 import { safeNext } from '@/lib/safe-next';
+
+export const metadata: Metadata = { title: '회원가입' };
 
 export default async function Signup({
   searchParams,

@@ -1,0 +1,80 @@
+'use client';
+import Link from 'next/link';
+import { usePathname, useRouter } from 'next/navigation';
+import { Menu, X } from 'lucide-react';
+import { useEffect, useState } from 'react';
+
+const links = [
+  ['/info', 'STAY'],
+  ['/reservation', 'RESERVATION'],
+  ['/faq', 'FAQ'],
+  ['/mypage', 'MY PAGE'],
+];
+
+/** The header's interactive part. Whether someone is logged in comes from the server (Header.tsx), so the first
+ *  paint already shows LOGIN or LOGOUT instead of switching after a request. */
+export default function HeaderBar({ light = false, loggedIn }: { light?: boolean; loggedIn: boolean }) {
+  const [open, setOpen] = useState(false);
+  const path = usePathname();
+  const router = useRouter();
+
+  useEffect(() => {
+    if (!open) return;
+    const close = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    document.addEventListener('keydown', close);
+    return () => document.removeEventListener('keydown', close);
+  }, [open]);
+
+  async function logout() {
+    await fetch('/api/auth/logout', { method: 'POST' }).catch(() => null);
+    setOpen(false);
+    router.push('/');
+    router.refresh();
+  }
+
+  return (
+    <header className={`header ${light ? 'on-hero' : ''} ${open ? 'menu-open' : ''}`}>
+      <Link href="/" className="brand">
+        <span>SOOP</span>
+        <small>PRIVATE STAY</small>
+      </Link>
+      <button
+        type="button"
+        className="menu"
+        onClick={() => setOpen(!open)}
+        aria-label={open ? '메뉴 닫기' : '메뉴 열기'}
+        aria-expanded={open}
+        aria-controls="site-nav"
+      >
+        {open ? <X /> : <Menu />}
+      </button>
+      <nav id="site-nav" className={open ? 'open' : ''}>
+        {links.map(([href, label]) => (
+          <Link
+            className={path === href ? 'active' : ''}
+            aria-current={path === href ? 'page' : undefined}
+            href={href}
+            key={href}
+            onClick={() => setOpen(false)}
+          >
+            {label}
+          </Link>
+        ))}
+        {loggedIn ? (
+          <button
+            type="button"
+            className="login-pill"
+            style={{ background: 'none', cursor: 'pointer', color: 'inherit' }}
+            onClick={logout}
+          >
+            LOGOUT
+          </button>
+        ) : (
+          <Link href="/login" className="login-pill">
+            LOGIN
+          </Link>
+        )}
+      </nav>
+    </header>
+  );
+}

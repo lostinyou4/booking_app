@@ -1,9 +1,12 @@
+import type { Metadata } from 'next';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import PageHero from '@/components/PageHero';
 import ReservationForm from '@/components/ReservationForm';
 import { listRooms } from '@/lib/rooms';
 import { EXTRA_GUEST_FEE, MAX_NIGHTS, won } from '@/lib/stay';
+
+export const metadata: Metadata = { title: '예약하기' };
 
 export const dynamic = 'force-dynamic';
 

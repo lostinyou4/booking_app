@@ -18,6 +18,8 @@ npm run dev
 - `AUTH_SECRET`: 로그인 토큰 서명 키. `node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"`로 만든 값을 넣습니다. 운영 모드에서는 32자 미만이거나 예시 값이면 서버가 시작을 거부합니다. 바꾸면 기존 로그인은 모두 풀립니다.
 - `ADMIN_EMAIL`, `ADMIN_PASSWORD`(12자 이상), `ADMIN_NAME`: `npm run db:seed`가 이 계정을 관리자(`ADMIN`)로 만들거나 승격하고, 비밀번호를 이 값으로 맞춥니다. 관리자 비밀번호를 바꿀 때도 값을 고친 뒤 seed를 다시 실행하면 됩니다.
 
+배포할 때는 `SITE_URL`(예: `https://stay.example.com`)도 넣어 주세요. 링크 미리보기 이미지 주소가 이 값으로 만들어집니다.
+
 로그인은 같은 IP·이메일 조합이 15분에 5번, 한 이메일이 15분에 20번 실패하면 잠시 막힙니다.
 
 `http://localhost:3000`에서 확인합니다. 예약은 회원가입/로그인 후 가능하며, 중복 날짜는 API에서 검증합니다.

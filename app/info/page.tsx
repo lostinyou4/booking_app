@@ -1,9 +1,12 @@
+import type { Metadata } from 'next';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import PageHero from '@/components/PageHero';
 import Link from 'next/link';
 import { listRooms } from '@/lib/rooms';
 import { won } from '@/lib/stay';
+
+export const metadata: Metadata = { title: '객실 안내' };
 
 export const dynamic = 'force-dynamic';
 

@@ -49,6 +49,42 @@
   animation: hero-progress 5s linear forwards;
 }
 
+.home-hero .hero-index span i.is-paused {
+  animation: none;
+  transform: scaleY(0);
+}
+
+.home-hero .hero-play {
+  position: absolute;
+  right: 5.5vw;
+  bottom: 34px;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid #ffffff73;
+  border-radius: 50%;
+  background: #0000001f;
+  color: #fff;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    background 0.2s;
+}
+
+.home-hero .hero-play:hover,
+.home-hero .hero-play:focus-visible {
+  border-color: #fff;
+  background: #00000045;
+}
+
+.home-hero .hero-play svg {
+  width: 14px;
+  height: 14px;
+}
+
 @keyframes hero-progress {
   from {
     transform: scaleY(0);
