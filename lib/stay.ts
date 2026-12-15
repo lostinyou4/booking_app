@@ -54,6 +54,27 @@ export function quote(room: PricedRoom, guests: number, nights: number) {
   return { nights, roomTotal, extraGuests, extraTotal, total: roomTotal + extraTotal };
 }
 
+export type StayChoice = { checkIn?: string; checkOut?: string; guests?: number };
+
+const first = (value: string | string[] | undefined) => (Array.isArray(value) ? value[0] : value);
+
+/** Dates and guest count carried in a page address (back from login, or a shared link), each kept only when it
+ *  can still be booked for a room of this capacity: anything else starts empty. */
+export function readChoice(
+  params: Record<string, string | string[] | undefined>,
+  capacity: number,
+  today: string,
+): StayChoice {
+  const choice: StayChoice = {};
+  const checkIn = first(params.checkIn) ?? '';
+  const checkOut = first(params.checkOut) ?? '';
+  if (checkIn && checkOut && !stayProblem(checkIn, checkOut, today))
+    Object.assign(choice, { checkIn, checkOut });
+  const guests = Number(first(params.guests));
+  if (Number.isInteger(guests) && guests >= 1 && guests <= capacity) choice.guests = guests;
+  return choice;
+}
+
 /** Guests may cancel online until the day before check-in; after that they call. */
 export const guestCanCancel = (checkIn: Date, today: string) => toDay(checkIn) > today;
 

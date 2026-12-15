@@ -16,6 +16,8 @@ const links = [
 export default function HeaderBar({ light = false, loggedIn }: { light?: boolean; loggedIn: boolean }) {
   const [open, setOpen] = useState(false);
   const path = usePathname();
+  // a room's own page belongs under STAY
+  const isActive = (href: string) => path === href || (href === '/info' && path.startsWith('/rooms/'));
   const router = useRouter();
 
   useEffect(() => {
@@ -51,8 +53,8 @@ export default function HeaderBar({ light = false, loggedIn }: { light?: boolean
       <nav id="site-nav" className={open ? 'open' : ''}>
         {links.map(([href, label]) => (
           <Link
-            className={path === href ? 'active' : ''}
-            aria-current={path === href ? 'page' : undefined}
+            className={isActive(href) ? 'active' : ''}
+            aria-current={path === href ? 'page' : isActive(href) ? 'true' : undefined}
             href={href}
             key={href}
             onClick={() => setOpen(false)}

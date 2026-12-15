@@ -8,8 +8,15 @@ import 'react-day-picker/style.css';
 import { MAX_DAYS_AHEAD, MAX_NIGHTS } from '@/lib/stay';
 
 const DAY = 86_400_000;
-export default function StayDatePicker({ onChange }: { onChange: (range: DateRange | undefined) => void }) {
-  const [range, setRange] = useState<DateRange>();
+
+/** The stay dates. The form owns the chosen range, so it can start from dates carried in the address. */
+export default function StayDatePicker({
+  value,
+  onChange,
+}: {
+  value: DateRange | undefined;
+  onChange: (range: DateRange | undefined) => void;
+}) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -20,17 +27,16 @@ export default function StayDatePicker({ onChange }: { onChange: (range: DateRan
     return () => document.removeEventListener('mousedown', close);
   }, []);
   function select(next: DateRange | undefined) {
-    setRange(next);
     onChange(next);
     if (next?.from && next?.to) setOpen(false);
   }
-  const value = range?.from
-    ? `${format(range.from, 'yyyy. MM. dd')}  —  ${range.to ? format(range.to, 'yyyy. MM. dd') : '체크아웃 선택'}`
+  const label = value?.from
+    ? `${format(value.from, 'yyyy. MM. dd')}  —  ${value.to ? format(value.to, 'yyyy. MM. dd') : '체크아웃 선택'}`
     : '체크인과 체크아웃 날짜를 선택하세요';
   return (
     <div className="date-picker" ref={ref}>
       <button className="date-trigger" type="button" onClick={() => setOpen(!open)} aria-expanded={open}>
-        <span>{value}</span>
+        <span>{label}</span>
         <CalendarDays />
       </button>
       {open && (
@@ -41,8 +47,9 @@ export default function StayDatePicker({ onChange }: { onChange: (range: DateRan
           </div>
           <DayPicker
             mode="range"
-            selected={range}
+            selected={value}
             onSelect={select}
+            defaultMonth={value?.from}
             // min 1: the first click picks only the check-in day (with 0 it set both days and the picker closed)
             min={1}
             max={MAX_NIGHTS}

@@ -8,6 +8,7 @@ import {
   nightsBetween,
   parseDay,
   quote,
+  readChoice,
   stayProblem,
   todayInKorea,
 } from '../lib/stay';
@@ -80,4 +81,25 @@ describe('guestCanCancel', () => {
 
 it('formats a stay day without the time zone moving it', () => {
   expect(formatDay(parseDay('2026-01-05')!)).toBe('2026. 01. 05.');
+});
+
+describe('readChoice', () => {
+  const today = '2026-12-15';
+  it('keeps bookable dates and a guest count the room holds', () => {
+    expect(readChoice({ checkIn: '2026-12-24', checkOut: '2026-12-26', guests: '3' }, 4, today)).toEqual({
+      checkIn: '2026-12-24',
+      checkOut: '2026-12-26',
+      guests: 3,
+    });
+  });
+  it('drops past dates, reversed dates and guest counts the room cannot hold', () => {
+    expect(readChoice({ checkIn: '2026-12-01', checkOut: '2026-12-03', guests: '5' }, 4, today)).toEqual({});
+    expect(readChoice({ checkIn: '2026-12-26', checkOut: '2026-12-24', guests: '2.5' }, 4, today)).toEqual(
+      {},
+    );
+    expect(readChoice({ checkIn: '2026-12-24', guests: '0' }, 4, today)).toEqual({});
+  });
+  it('reads the first value when a key is repeated', () => {
+    expect(readChoice({ guests: ['2', '9'] }, 4, today)).toEqual({ guests: 2 });
+  });
 });

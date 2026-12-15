@@ -4,3 +4,6 @@ export const CONTACT = {
   tel: 'tel:0330000000',
   businessNumber: '000-00-00000',
 };
+
+export const CHECK_IN = '15:00';
+export const CHECK_OUT = '11:00';

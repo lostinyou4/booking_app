@@ -2,16 +2,15 @@ import type { Metadata } from 'next';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import PageHero from '@/components/PageHero';
+import RoomPhoto from '@/components/RoomPhoto';
 import Link from 'next/link';
-import { listRooms } from '@/lib/rooms';
+import { roomContent } from '@/lib/room-content';
+import { listRooms, roomNumber } from '@/lib/rooms';
 import { won } from '@/lib/stay';
 
 export const metadata: Metadata = { title: '객실 안내' };
 
 export const dynamic = 'force-dynamic';
-
-// which part of the photo each room's card shows
-const PHOTO_Y: Record<string, string> = { 'forest-suite': '42%', 'pool-villa': '70%', 'garden-house': '88%' };
 
 export default async function Info() {
   const rooms = await listRooms();
@@ -27,8 +26,9 @@ export default async function Info() {
         <section className="rooms">
           {rooms.map((r, i) => (
             <article className="room-card" key={r.slug}>
-              <div className="room-img" style={{ backgroundPosition: `center ${PHOTO_Y[r.slug] ?? '50%'}` }}>
-                <span>{String(i + 1).padStart(2, '0')}</span>
+              <div className="room-img">
+                <RoomPhoto photo={roomContent(r).photos[0]} sizes="(max-width: 800px) 100vw, 50vw" />
+                <span>{roomNumber(i)}</span>
               </div>
               <div>
                 <p>{r.subtitle.toUpperCase()}</p>
@@ -39,7 +39,10 @@ export default async function Info() {
                 <b>
                   {won(r.price)}~ <i>/ 1박</i>
                 </b>
-                <Link href={`/reservation?room=${r.slug}`}>이 객실 예약하기 →</Link>
+                <div className="room-card-links">
+                  <Link href={`/rooms/${r.slug}`}>객실 자세히 보기 →</Link>
+                  <Link href={`/reservation?room=${r.slug}`}>바로 예약하기 →</Link>
+                </div>
               </div>
             </article>
           ))}
