@@ -27,9 +27,13 @@ const playfair = Playfair_Display({
 
 const description = '숲의 고요함 속에서 온전히 쉬어가는 프라이빗 스테이, SOOP. 객실 안내와 온라인 예약.';
 
+// Absolute links in the link preview need the public address: SITE_URL when set, else the production domain
+// Vercel provides to every deployment, else this computer.
+const vercelDomain = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+const siteUrl = process.env.SITE_URL || (vercelDomain ? `https://${vercelDomain}` : 'http://localhost:3000');
+
 export const metadata: Metadata = {
-  // absolute links in the link preview need the public address: set SITE_URL when deploying
-  metadataBase: new URL(process.env.SITE_URL || 'http://localhost:3000'),
+  metadataBase: new URL(siteUrl),
   title: { default: 'SOOP — Private Stay', template: '%s | SOOP Private Stay' },
   description,
   openGraph: { type: 'website', siteName: 'SOOP Private Stay', locale: 'ko_KR', description },

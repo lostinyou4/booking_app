@@ -1,25 +1,26 @@
 import type { Metadata } from 'next';
 import Header from '@/components/Header';
 import Link from 'next/link';
+import RecoverForms from '@/components/RecoverForms';
 import { CONTACT } from '@/lib/site';
 
-export const metadata: Metadata = { title: '계정 찾기' };
+export const metadata: Metadata = { title: '아이디 · 비밀번호 찾기' };
 
-// No mail service is connected yet, so this page says how to get help instead of pretending to send a mail.
-export default function Recover() {
+type Search = { searchParams: Promise<{ tab?: string | string[] }> };
+
+export default async function Recover({ searchParams }: Search) {
+  const { tab } = await searchParams;
   return (
     <>
       <Header />
       <main className="simple-auth">
         <p>ACCOUNT RECOVERY</p>
         <h1>계정을 찾고 계신가요?</h1>
-        <div className="recover-note">
-          <p>온라인 아이디 · 비밀번호 찾기는 아직 준비 중입니다.</p>
-          <p>고객센터로 연락 주시면 가입하신 이름과 연락처를 확인한 뒤 도와드립니다.</p>
-          <a className="recover-call" href={CONTACT.tel}>
-            고객센터 {CONTACT.phone}
-          </a>
-        </div>
+        <RecoverForms initialTab={tab === 'password' ? 'password' : 'id'} />
+        <p className="recover-help">
+          가입할 때 연락처를 넣지 않았거나 정보가 기억나지 않으면 고객센터(
+          <a href={CONTACT.tel}>{CONTACT.phone}</a>)로 연락해 주세요.
+        </p>
         <div className="auth-links">
           <Link href="/login">로그인으로 돌아가기</Link>
           <Link href="/signup">회원가입</Link>

@@ -20,20 +20,34 @@ export const loginSchema = z.object({
   password: z.string('비밀번호를 입력해 주세요.').min(1, '비밀번호를 입력해 주세요.').max(200),
 });
 
+const nameField = z
+  .string('이름을 입력해 주세요.')
+  .trim()
+  .min(1, '이름을 입력해 주세요.')
+  .max(30, '이름은 30자까지 입력할 수 있습니다.');
+
+// required: with the name it is how a member finds their ID or sets a new password
+const phoneField = z
+  .string('연락처를 입력해 주세요.')
+  .trim()
+  .min(1, '연락처를 입력해 주세요.')
+  .regex(/^0\d{1,2}-?\d{3,4}-?\d{4}$/, '연락처 형식을 확인해 주세요. (예: 010-0000-0000)');
+
 export const signupSchema = z.object({
   email: emailField,
-  name: z
-    .string('이름을 입력해 주세요.')
-    .trim()
-    .min(1, '이름을 입력해 주세요.')
-    .max(30, '이름은 30자까지 입력할 수 있습니다.'),
-  phone: z
-    .string()
-    .trim()
-    .regex(/^(0\d{1,2}-?\d{3,4}-?\d{4})?$/, '연락처 형식을 확인해 주세요. (예: 010-0000-0000)')
-    .optional()
-    .transform((v) => v || null),
+  name: nameField,
+  phone: phoneField,
   password: passwordField,
+});
+
+export const findIdSchema = z.object({ name: nameField, phone: phoneField });
+
+/** Without `password` it only checks that the ID, name and phone belong together; with it, it also sets it. */
+export const resetPasswordSchema = z.object({
+  email: emailField,
+  name: nameField,
+  phone: phoneField,
+  password: passwordField.optional(),
 });
 
 export const FAQ_CATEGORIES = ['예약', '이용', '시설'] as const;

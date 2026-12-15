@@ -42,8 +42,11 @@ export default function AuthForm({ mode, next }: { mode: 'login' | 'signup'; nex
       </label>
       {mode === 'signup' && (
         <label>
-          연락처
-          <input name="phone" type="tel" placeholder="010-0000-0000" autoComplete="tel" />
+          <span className="label-row">
+            연락처
+            <small>아이디 · 비밀번호 찾기에 쓰입니다</small>
+          </span>
+          <input name="phone" type="tel" placeholder="010-0000-0000" autoComplete="tel" required />
         </label>
       )}
       <label>

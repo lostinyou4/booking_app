@@ -1148,6 +1148,7 @@ textarea {
 }
 
 .simple-auth {
+  word-break: keep-all;
   max-width: 550px;
   margin: 100px auto;
   padding: 0 30px;
@@ -1342,8 +1343,7 @@ footer > small {
   font-size: 12px;
 }
 
-.success .text-link,
-.recover-call {
+.success .text-link {
   display: inline-block;
   margin-top: 18px;
   padding: 6px 2px;
@@ -1448,20 +1448,6 @@ footer > small {
 
 .admin-bookings .booking-actions {
   margin-top: 0;
-}
-
-.recover-note {
-  word-break: keep-all;
-  border: 1px solid var(--line);
-  padding: 30px;
-  margin-bottom: 30px;
-  font-size: 14px;
-  line-height: 1.7;
-  color: #545952;
-}
-
-.recover-note p {
-  margin: 0;
 }
 
 .auth-box > p.auth-notice {
@@ -2305,4 +2291,111 @@ footer > small {
   .home-moments h3 {
     margin: 0 0 8px;
   }
+}
+
+/* account recovery: two tabs, the found IDs, the new password step */
+.recover-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-bottom: 40px;
+  border-bottom: 1px solid var(--line);
+}
+
+.recover-tabs button {
+  border: 0;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  padding: 16px 0;
+  background: transparent;
+  color: #8a8d86;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.recover-tabs button[aria-selected='true'] {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.recover-result {
+  border: 1px solid var(--line);
+  padding: 30px;
+  font-size: 14px;
+  color: #545952;
+}
+
+.recover-result p {
+  margin: 0 0 14px;
+}
+
+.recover-result ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.recover-result li {
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  font-size: 18px;
+  color: var(--ink);
+  letter-spacing: 0.02em;
+}
+
+.recover-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.recover-actions a,
+.recover-actions button {
+  flex: 1;
+  border: 1px solid var(--ink);
+  padding: 15px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 13px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.recover-actions button {
+  background: transparent;
+  color: var(--ink);
+}
+
+.recover-for {
+  margin: 0;
+  font-size: 14px;
+  color: #545952;
+  word-break: break-all;
+}
+
+.recover-for b {
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.auth-form > button.text-button {
+  padding: 6px;
+  background: transparent;
+  color: #6b6d67;
+  font-size: 12px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* a paragraph like the eyebrow above it, without the eyebrow's spacing */
+.simple-auth > p.recover-help {
+  margin: 40px 0 28px;
+  letter-spacing: 0;
+  font-size: 12px;
+  line-height: 1.8;
+  color: #777;
+  word-break: keep-all;
+}
+
+.recover-help a {
+  border-bottom: 1px solid;
 }

@@ -1,10 +1,23 @@
 import { describe, expect, it } from 'vitest';
-import { bookingSchema, bookingUpdateSchema, loginSchema, signupSchema } from '../lib/validation';
+import {
+  bookingSchema,
+  bookingUpdateSchema,
+  findIdSchema,
+  loginSchema,
+  resetPasswordSchema,
+  signupSchema,
+} from '../lib/validation';
 
 describe('signupSchema', () => {
-  const ok = { email: '  Kim@Example.COM ', name: ' 김숲 ', password: 'long-enough' };
+  const ok = { email: '  Kim@Example.COM ', name: ' 김숲 ', phone: '010-1234-5678', password: 'long-enough' };
   it('trims and lowercases', () => {
-    expect(signupSchema.parse(ok)).toMatchObject({ email: 'kim@example.com', name: '김숲', phone: null });
+    expect(signupSchema.parse(ok)).toMatchObject({ email: 'kim@example.com', name: '김숲' });
+  });
+  it('needs a phone number, which account recovery uses', () => {
+    const { phone, ...noPhone } = ok;
+    expect(phone).toBeTruthy();
+    expect(signupSchema.safeParse(noPhone).error?.issues[0].message).toBe('연락처를 입력해 주세요.');
+    expect(signupSchema.safeParse({ ...ok, phone: '' }).success).toBe(false);
   });
   it('accepts Korean phone numbers with or without dashes', () => {
     expect(signupSchema.parse({ ...ok, phone: '010-1234-5678' }).phone).toBe('010-1234-5678');
@@ -40,4 +53,20 @@ describe('bookingSchema', () => {
 it('bookingUpdateSchema only allows confirm and cancel', () => {
   expect(bookingUpdateSchema.safeParse({ status: 'PENDING' }).success).toBe(false);
   expect(bookingUpdateSchema.parse({ status: 'CANCELLED' }).status).toBe('CANCELLED');
+});
+
+describe('account recovery', () => {
+  it('finds an ID by name and phone', () => {
+    expect(findIdSchema.parse({ name: ' 김숲 ', phone: '01012345678' })).toEqual({
+      name: '김숲',
+      phone: '01012345678',
+    });
+    expect(findIdSchema.safeParse({ name: '김숲' }).success).toBe(false);
+  });
+  it('checks first without a password, and refuses a short new one', () => {
+    const who = { email: 'kim@example.com', name: '김숲', phone: '010-1234-5678' };
+    expect(resetPasswordSchema.parse(who).password).toBeUndefined();
+    expect(resetPasswordSchema.parse({ ...who, password: 'new-password' }).password).toBe('new-password');
+    expect(resetPasswordSchema.safeParse({ ...who, password: 'short' }).success).toBe(false);
+  });
 });

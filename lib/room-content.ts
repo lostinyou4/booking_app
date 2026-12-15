@@ -12,6 +12,8 @@ export type RoomContent = {
   amenities: string[];
   /** the first one is the room's cover */
   photos: RoomPhoto[];
+  /** a JPG of the cover for link previews: some messengers do not read WebP */
+  share?: string;
 };
 
 const photo = (slug: string, n: number, alt: string): RoomPhoto => ({
@@ -39,8 +41,9 @@ const CONTENT: Record<string, RoomContent> = {
     photos: [
       photo('forest-suite', 1, '통창 너머로 소나무 숲이 보이는 포레스트 스위트 침실'),
       photo('forest-suite', 2, '숲을 마주한 창가의 욕조'),
-      photo('forest-suite', 3, '빔 프로젝터가 있는 포레스트 스위트 거실'),
+      photo('forest-suite', 3, '빔 프로젝터로 숲 영상을 벽에 띄운 포레스트 스위트 거실'),
     ],
+    share: '/images/rooms/forest-suite-og.jpg',
   },
   'pool-villa': {
     size: '98㎡',
@@ -63,6 +66,7 @@ const CONTENT: Record<string, RoomContent> = {
       photo('pool-villa', 2, '통창과 소파가 있는 풀 빌라 거실'),
       photo('pool-villa', 3, '바비큐 그릴이 놓인 풀 빌라 정원 데크'),
     ],
+    share: '/images/rooms/pool-villa-og.jpg',
   },
   'garden-house': {
     size: '66㎡',
@@ -78,6 +82,7 @@ const CONTENT: Record<string, RoomContent> = {
       photo('garden-house', 2, '장작 벽난로가 있는 가든 하우스 거실'),
       photo('garden-house', 3, '긴 원목 테이블이 놓인 다이닝 키친'),
     ],
+    share: '/images/rooms/garden-house-og.jpg',
   },
 };
 

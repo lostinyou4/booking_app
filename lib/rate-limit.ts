@@ -22,6 +22,13 @@ export function loginKeys(req: Request, email: string) {
 
 type Key = { key: string; limit: number };
 
+/** Account recovery: wrong name / phone / ID guesses, per IP and per ID. */
+export function recoverKeys(req: Request, email?: string): Key[] {
+  const keys = [{ key: `recover:ip:${clientIp(req)}`, limit: 10 }];
+  if (email) keys.push({ key: `recover:email:${email}`, limit: 5 });
+  return keys;
+}
+
 /** Seconds until the caller may try again, or 0 when not blocked. */
 export function blockedFor(keys: Key[], now = Date.now()) {
   let wait = 0;

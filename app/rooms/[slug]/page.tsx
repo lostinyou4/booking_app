@@ -30,11 +30,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const found = await findRoom((await params).slug);
   if (!found) return { title: '객실을 찾을 수 없습니다' };
   const { room } = found;
-  const cover = roomContent(room).photos[0];
+  const { photos, share } = roomContent(room);
   return {
     title: room.name,
     description: `${room.description}. 기준 ${room.baseGuests}인 · 최대 ${room.capacity}인, 1박 ${won(room.price)}부터.`,
-    openGraph: { images: [{ url: cover.src, alt: cover.alt }] },
+    // without a JPG cover the site's own preview image is used
+    ...(share && { openGraph: { images: [{ url: share, width: 1200, height: 800, alt: photos[0].alt }] } }),
   };
 }
 
