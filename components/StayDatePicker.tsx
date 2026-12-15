@@ -1,7 +1,52 @@
 'use client';
-import {useEffect,useRef,useState} from 'react';
-import {CalendarDays} from 'lucide-react';
-import {DayPicker,type DateRange} from 'react-day-picker';
-import {format} from 'date-fns';import {ko} from 'date-fns/locale';
+import { useEffect, useRef, useState } from 'react';
+import { CalendarDays } from 'lucide-react';
+import { DayPicker, type DateRange } from 'react-day-picker';
+import { format } from 'date-fns';
+import { ko } from 'date-fns/locale';
 import 'react-day-picker/style.css';
-export default function StayDatePicker({onChange}:{onChange:(range:DateRange|undefined)=>void}){const [range,setRange]=useState<DateRange>();const [open,setOpen]=useState(false);const ref=useRef<HTMLDivElement>(null);useEffect(()=>{function close(e:MouseEvent){if(!ref.current?.contains(e.target as Node))setOpen(false)}document.addEventListener('mousedown',close);return()=>document.removeEventListener('mousedown',close)},[]);function select(next:DateRange|undefined){setRange(next);onChange(next);if(next?.from&&next?.to)setOpen(false)}const value=range?.from?`${format(range.from,'yyyy. MM. dd')}  —  ${range.to?format(range.to,'yyyy. MM. dd'):'체크아웃 선택'}`:'체크인과 체크아웃 날짜를 선택하세요';return <div className="date-picker" ref={ref}><button className="date-trigger" type="button" onClick={()=>setOpen(!open)} aria-expanded={open}><span>{value}</span><CalendarDays/></button>{open&&<div className="calendar-popover"><div className="calendar-head"><b>머무를 날짜를 선택해 주세요</b><span>체크인 · 체크아웃</span></div><DayPicker mode="range" selected={range} onSelect={select} disabled={{before:new Date()}} locale={ko} numberOfMonths={1} showOutsideDays/></div>}</div>}
+export default function StayDatePicker({ onChange }: { onChange: (range: DateRange | undefined) => void }) {
+  const [range, setRange] = useState<DateRange>();
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    function close(e: MouseEvent) {
+      if (!ref.current?.contains(e.target as Node)) setOpen(false);
+    }
+    document.addEventListener('mousedown', close);
+    return () => document.removeEventListener('mousedown', close);
+  }, []);
+  function select(next: DateRange | undefined) {
+    setRange(next);
+    onChange(next);
+    if (next?.from && next?.to) setOpen(false);
+  }
+  const value = range?.from
+    ? `${format(range.from, 'yyyy. MM. dd')}  —  ${range.to ? format(range.to, 'yyyy. MM. dd') : '체크아웃 선택'}`
+    : '체크인과 체크아웃 날짜를 선택하세요';
+  return (
+    <div className="date-picker" ref={ref}>
+      <button className="date-trigger" type="button" onClick={() => setOpen(!open)} aria-expanded={open}>
+        <span>{value}</span>
+        <CalendarDays />
+      </button>
+      {open && (
+        <div className="calendar-popover">
+          <div className="calendar-head">
+            <b>머무를 날짜를 선택해 주세요</b>
+            <span>체크인 · 체크아웃</span>
+          </div>
+          <DayPicker
+            mode="range"
+            selected={range}
+            onSelect={select}
+            disabled={{ before: new Date() }}
+            locale={ko}
+            numberOfMonths={1}
+            showOutsideDays
+          />
+        </div>
+      )}
+    </div>
+  );
+}

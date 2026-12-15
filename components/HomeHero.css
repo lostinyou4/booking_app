@@ -8,13 +8,13 @@
 }
 
 .home-hero .hero-bg {
-  transform: translate(calc((var(--x) - 50%) * -.025), calc((var(--y) - 50%) * -.02)) scale(1.09);
+  transform: translate(calc((var(--x) - 50%) * -0.025), calc((var(--y) - 50%) * -0.02)) scale(1.09);
   transition: transform 1.2s ease;
   will-change: transform;
 }
 
 .home-hero .swiper-slide-active .hero-bg {
-  transform: translate(calc((var(--x) - 50%) * -.025), calc((var(--y) - 50%) * -.02)) scale(1.06);
+  transform: translate(calc((var(--x) - 50%) * -0.025), calc((var(--y) - 50%) * -0.02)) scale(1.06);
 }
 
 .home-hero .hero-index {
@@ -50,11 +50,19 @@
 }
 
 @keyframes hero-progress {
-  from { transform: scaleY(0); }
-  to { transform: scaleY(1); }
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .home-hero .hero-bg { transition: opacity .2s ease; }
-  .home-hero .hero-index span i { animation: none; }
+  .home-hero .hero-bg {
+    transition: opacity 0.2s ease;
+  }
+  .home-hero .hero-index span i {
+    animation: none;
+  }
 }

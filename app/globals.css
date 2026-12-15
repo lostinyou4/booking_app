@@ -9,7 +9,7 @@
   display: grid;
   place-items: center;
   padding: 24px;
-  animation: modal-fade .2s ease
+  animation: modal-fade 0.2s ease;
 }
 
 .faq-modal {
@@ -18,19 +18,19 @@
   background: var(--paper);
   padding: 52px;
   box-shadow: 0 30px 90px #0004;
-  animation: modal-rise .3s ease
+  animation: modal-rise 0.3s ease;
 }
 
-.faq-modal>span {
+.faq-modal > span {
   font-size: 9px;
-  letter-spacing: .28em;
-  color: #69766d
+  letter-spacing: 0.28em;
+  color: #69766d;
 }
 
 .faq-modal h2 {
   font-size: 28px;
   font-weight: 400;
-  margin: 12px 0 38px
+  margin: 12px 0 38px;
 }
 
 .modal-close {
@@ -39,17 +39,17 @@
   top: 22px;
   border: 0;
   background: transparent;
-  cursor: pointer
+  cursor: pointer;
 }
 
 .modal-close svg {
-  width: 20px
+  width: 20px;
 }
 
 .faq-modal form {
   display: flex;
   flex-direction: column;
-  gap: 28px
+  gap: 28px;
 }
 
 .faq-modal label {
@@ -57,7 +57,7 @@
   flex-direction: column;
   gap: 10px;
   color: #606760;
-  font-size: 11px
+  font-size: 11px;
 }
 
 .faq-modal input,
@@ -66,24 +66,24 @@
   border: 1px solid var(--line);
   background: #faf9f5;
   padding: 15px;
-  outline: 0
+  outline: 0;
 }
 
 .faq-modal input:focus,
 .faq-modal textarea:focus {
-  border-color: #59675d
+  border-color: #59675d;
 }
 
 .faq-modal textarea {
   min-height: 140px;
-  resize: vertical
+  resize: vertical;
 }
 
 .modal-actions {
   display: flex;
   justify-content: flex-end;
   gap: 10px;
-  margin-top: 10px
+  margin-top: 10px;
 }
 
 .modal-actions button {
@@ -91,59 +91,59 @@
   border: 1px solid var(--ink);
   padding: 14px 20px;
   background: transparent;
-  cursor: pointer
+  cursor: pointer;
 }
 
 .modal-actions button:last-child {
   background: var(--ink);
-  color: #fff
+  color: #fff;
 }
 
 .modal-actions button.danger {
   background: #793d35;
-  border-color: #793d35
+  border-color: #793d35;
 }
 
-.delete-modal>p {
+.delete-modal > p {
   color: #777;
   font-size: 13px;
-  margin: -20px 0 35px
+  margin: -20px 0 35px;
 }
 
 @keyframes modal-fade {
   from {
-    opacity: 0
+    opacity: 0;
   }
 }
 
 @keyframes modal-rise {
   from {
     opacity: 0;
-    transform: translateY(15px)
+    transform: translateY(15px);
   }
 }
 
-@media(max-width:600px) {
+@media (max-width: 600px) {
   .faq-modal {
-    padding: 42px 24px 28px
+    padding: 42px 24px 28px;
   }
 
   .faq-modal h2 {
-    font-size: 24px
+    font-size: 24px;
   }
 
   .modal-actions button {
     min-width: 0;
-    flex: 1
+    flex: 1;
   }
 }
 
 .custom-select,
 .date-picker {
-  position: relative
+  position: relative;
 }
 
-.custom-select>button,
+.custom-select > button,
 .date-trigger {
   width: 100%;
   height: 54px;
@@ -156,26 +156,28 @@
   justify-content: space-between;
   text-align: left;
   cursor: pointer;
-  transition: border-color .2s, background .2s
+  transition:
+    border-color 0.2s,
+    background 0.2s;
 }
 
-.custom-select>button:hover,
-.custom-select.is-open>button,
+.custom-select > button:hover,
+.custom-select.is-open > button,
 .date-trigger:hover,
-.date-trigger[aria-expanded=true] {
+.date-trigger[aria-expanded='true'] {
   border-color: #647167;
-  background: #fff
+  background: #fff;
 }
 
 .custom-select svg,
 .date-trigger svg {
   width: 17px;
   height: 17px;
-  transition: transform .25s
+  transition: transform 0.25s;
 }
 
-.custom-select.is-open>button>svg {
-  transform: rotate(180deg)
+.custom-select.is-open > button > svg {
+  transform: rotate(180deg);
 }
 
 .select-menu {
@@ -187,7 +189,7 @@
   padding: 7px;
   background: #fff;
   border: 1px solid var(--line);
-  box-shadow: 0 18px 45px #1a211b1a
+  box-shadow: 0 18px 45px #1a211b1a;
 }
 
 .select-menu button {
@@ -200,17 +202,17 @@
   justify-content: space-between;
   text-align: left;
   cursor: pointer;
-  color: #4f5651
+  color: #4f5651;
 }
 
 .select-menu button:hover,
-.select-menu button[aria-selected=true] {
+.select-menu button[aria-selected='true'] {
   background: #edf0eb;
-  color: var(--ink)
+  color: var(--ink);
 }
 
 .select-menu svg {
-  width: 15px
+  width: 15px;
 }
 
 .calendar-popover {
@@ -221,7 +223,7 @@
   background: #fff;
   border: 1px solid var(--line);
   box-shadow: 0 22px 55px #18201924;
-  padding: 24px
+  padding: 24px;
 }
 
 .calendar-head {
@@ -231,18 +233,18 @@
   align-items: center;
   padding: 0 4px 17px;
   border-bottom: 1px solid #e6e3dc;
-  margin-bottom: 12px
+  margin-bottom: 12px;
 }
 
 .calendar-head b {
   font-size: 13px;
-  font-weight: 500
+  font-weight: 500;
 }
 
 .calendar-head span {
   font-size: 10px;
   color: #798078;
-  letter-spacing: .08em
+  letter-spacing: 0.08em;
 }
 
 .calendar-popover .rdp-root {
@@ -250,93 +252,93 @@
   --rdp-accent-background-color: #e2e8e2;
   --rdp-day-height: 42px;
   --rdp-day-width: 42px;
-  margin: 0
+  margin: 0;
 }
 
 .calendar-popover .rdp-month_caption {
-  font-size: 14px
+  font-size: 14px;
 }
 
 .calendar-popover .rdp-day_button {
   font-size: 12px;
-  border-radius: 50%
+  border-radius: 50%;
 }
 
 .calendar-popover .rdp-selected .rdp-day_button {
-  font-weight: 600
+  font-weight: 600;
 }
 
 .calendar-popover .rdp-range_middle .rdp-day_button {
-  border-radius: 0
+  border-radius: 0;
 }
 
 .calendar-popover .rdp-disabled {
-  opacity: .25
+  opacity: 0.25;
 }
 
-.reserve-form>label>input[type=hidden] {
-  display: none
+.reserve-form > label > input[type='hidden'] {
+  display: none;
 }
 
-@media(max-width:1199px) {
+@media (max-width: 1199px) {
   .reserve-layout {
     grid-template-columns: minmax(0, 720px);
     justify-content: center;
-    gap: 70px
+    gap: 70px;
   }
 
-  .reserve-layout>aside {
+  .reserve-layout > aside {
     border-left: 0;
     border-top: 1px solid var(--line);
     padding: 60px 0 0;
     display: grid;
     grid-template-columns: minmax(260px, 1fr) 1fr;
     column-gap: 45px;
-    align-content: start
+    align-content: start;
   }
 
-  .reserve-layout>aside .aside-photo {
+  .reserve-layout > aside .aside-photo {
     grid-row: 1/5;
-    margin: 0
+    margin: 0;
   }
 
-  .reserve-layout>aside h3 {
-    margin-top: 5px
+  .reserve-layout > aside h3 {
+    margin-top: 5px;
   }
 }
 
-@media(max-width:600px) {
+@media (max-width: 600px) {
   .calendar-popover {
     position: fixed;
     left: 16px;
     right: 16px;
     top: 50%;
     transform: translateY(-50%);
-    padding: 18px
+    padding: 18px;
   }
 
   .calendar-head {
-    gap: 12px
+    gap: 12px;
   }
 
   .calendar-popover .rdp-root {
     --rdp-day-height: 38px;
-    --rdp-day-width: 38px
+    --rdp-day-width: 38px;
   }
 
-  .reserve-layout>aside {
-    display: block
+  .reserve-layout > aside {
+    display: block;
   }
 
-  .reserve-layout>aside .aside-photo {
-    margin-bottom: 35px
+  .reserve-layout > aside .aside-photo {
+    margin-bottom: 35px;
   }
 }
 
 .accordion aside {
   display: flex;
   gap: 14px;
-  justify-content: flex-end
+  justify-content: flex-end;
 }
 
 .accordion aside button {
@@ -346,14 +348,14 @@
   padding: 5px;
   color: #70746f;
   font-size: 11px;
-  cursor: pointer
+  cursor: pointer;
 }
 
-.auth-form>p a {
-  position: relative
+.auth-form > p a {
+  position: relative;
 }
 
-.auth-form>p a::after {
+.auth-form > p a::after {
   content: '';
   position: absolute;
   left: 0;
@@ -363,21 +365,21 @@
   background: currentColor;
   transform: scaleX(0);
   transform-origin: center;
-  transition: transform .25s ease
+  transition: transform 0.25s ease;
 }
 
-.auth-form>p a:hover::after,
-.auth-form>p a:focus-visible::after {
-  transform: scaleX(1)
+.auth-form > p a:hover::after,
+.auth-form > p a:focus-visible::after {
+  transform: scaleX(1);
 }
 
 .menu {
-  cursor: pointer
+  cursor: pointer;
 }
 
-@media(max-width:800px) {
+@media (max-width: 800px) {
   .header.menu-open .menu {
-    color: #fff
+    color: #fff;
   }
 
   .header nav.open a:not(.login-pill)::after {
@@ -391,13 +393,13 @@
     background: currentColor;
     transform: translateX(-50%) scaleX(0);
     transform-origin: center;
-    transition: transform .28s ease
+    transition: transform 0.28s ease;
   }
 
   .header nav.open a:not(.login-pill):hover::after,
   .header nav.open a:not(.login-pill):focus-visible::after,
   .header nav.open a.active:not(.login-pill)::after {
-    transform: translateX(-50%) scaleX(1)
+    transform: translateX(-50%) scaleX(1);
   }
 }
 
@@ -406,34 +408,34 @@
   --paper: #f4f1ea;
   --moss: #566458;
   --line: #cbc9c0;
-  --serif: 'Playfair Display', serif
+  --serif: 'Playfair Display', serif;
 }
 
 * {
-  box-sizing: border-box
+  box-sizing: border-box;
 }
 
 html {
-  scroll-behavior: smooth
+  scroll-behavior: smooth;
 }
 
 body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font-family: 'DM Sans', 'Noto Sans KR', sans-serif
+  font-family: 'DM Sans', 'Noto Sans KR', sans-serif;
 }
 
 a {
   color: inherit;
-  text-decoration: none
+  text-decoration: none;
 }
 
 button,
 input,
 select,
 textarea {
-  font: inherit
+  font: inherit;
 }
 
 .header {
@@ -444,30 +446,30 @@ textarea {
   justify-content: space-between;
   position: relative;
   z-index: 20;
-  border-bottom: 1px solid rgba(25, 32, 28, .13)
+  border-bottom: 1px solid rgba(25, 32, 28, 0.13);
 }
 
 .header.on-hero {
   position: absolute;
   width: 100%;
   color: #fff;
-  border-color: #ffffff35
+  border-color: #ffffff35;
 }
 
 .brand {
   display: flex;
   flex-direction: column;
-  letter-spacing: .25em
+  letter-spacing: 0.25em;
 }
 
 .brand span {
   font-size: 22px;
-  font-weight: 600
+  font-weight: 600;
 }
 
 .brand small {
   font-size: 8px;
-  letter-spacing: .35em
+  letter-spacing: 0.35em;
 }
 
 .header nav {
@@ -475,12 +477,12 @@ textarea {
   align-items: center;
   gap: 36px;
   font-size: 12px;
-  letter-spacing: .13em
+  letter-spacing: 0.13em;
 }
 
 .header nav a {
   padding: 37px 0;
-  position: relative
+  position: relative;
 }
 
 .header nav a.active:after {
@@ -490,19 +492,19 @@ textarea {
   right: 0;
   bottom: 25px;
   height: 1px;
-  background: currentColor
+  background: currentColor;
 }
 
 .header .login-pill {
   border: 1px solid currentColor;
-  padding: 11px 18px
+  padding: 11px 18px;
 }
 
 .menu {
   display: none;
   background: none;
   border: 0;
-  color: inherit
+  color: inherit;
 }
 
 .home-hero {
@@ -512,30 +514,32 @@ textarea {
   position: relative;
   overflow: hidden;
   --x: 50%;
-  --y: 50%
+  --y: 50%;
 }
 
 .hero-bg {
   position: absolute;
   inset: -3%;
   background: url('/images/hero.png') center/cover;
-  transform: translate(calc((var(--x) - 50%)*-.025), calc((var(--y) - 50%)*-.02)) scale(1.06);
-  transition: transform .25s ease-out
+  transform: translate(calc((var(--x) - 50%) * -0.025), calc((var(--y) - 50%) * -0.02)) scale(1.06);
+  transition: transform 0.25s ease-out;
 }
 
 .home-hero:after {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, rgba(11, 18, 15, .68), rgba(11, 18, 15, .05) 65%), linear-gradient(0deg, rgba(8, 14, 11, .4), transparent 45%)
+  background:
+    linear-gradient(90deg, rgba(11, 18, 15, 0.68), rgba(11, 18, 15, 0.05) 65%),
+    linear-gradient(0deg, rgba(8, 14, 11, 0.4), transparent 45%);
 }
 
 .hero-grain {
   position: absolute;
   inset: 0;
-  opacity: .15;
+  opacity: 0.15;
   z-index: 1;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E")
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
 }
 
 .hero-copy {
@@ -543,27 +547,27 @@ textarea {
   left: 9vw;
   top: 49%;
   transform: translateY(-35%);
-  z-index: 2
+  z-index: 2;
 }
 
-.hero-copy>p,
+.hero-copy > p,
 .kicker {
-  letter-spacing: .25em;
-  font-size: 11px
+  letter-spacing: 0.25em;
+  font-size: 11px;
 }
 
 .hero-copy h1 {
   font-size: clamp(44px, 5.4vw, 78px);
   line-height: 1.24;
   font-weight: 300;
-  letter-spacing: -.04em;
-  margin: 25px 0 45px
+  letter-spacing: -0.04em;
+  margin: 25px 0 45px;
 }
 
 .hero-copy h1 em,
 .feature h2 em {
   font-family: var(--serif);
-  font-weight: 500
+  font-weight: 500;
 }
 
 .hero-copy a,
@@ -576,13 +580,13 @@ textarea {
   border-bottom: 1px solid #ffffff88;
   padding-bottom: 10px;
   font-size: 13px;
-  letter-spacing: .12em
+  letter-spacing: 0.12em;
 }
 
 .hero-copy svg,
 .feature-copy svg,
 .booking-band svg {
-  width: 16px
+  width: 16px;
 }
 
 .hero-index {
@@ -594,13 +598,13 @@ textarea {
   flex-direction: column;
   align-items: center;
   gap: 12px;
-  font-size: 11px
+  font-size: 11px;
 }
 
 .hero-index span {
   height: 90px;
   width: 1px;
-  background: #ffffff66
+  background: #ffffff66;
 }
 
 .scroll {
@@ -609,19 +613,19 @@ textarea {
   left: 5.5vw;
   z-index: 3;
   font-size: 9px;
-  letter-spacing: .18em;
+  letter-spacing: 0.18em;
   display: flex;
   align-items: center;
-  gap: 12px
+  gap: 12px;
 }
 
 .scroll svg {
-  width: 14px
+  width: 14px;
 }
 
 .intro {
   padding: 150px 10vw;
-  text-align: center
+  text-align: center;
 }
 
 .intro h2,
@@ -629,7 +633,7 @@ textarea {
   font-size: clamp(34px, 4vw, 58px);
   line-height: 1.35;
   font-weight: 300;
-  margin: 24px 0
+  margin: 24px 0;
 }
 
 .intro p {
@@ -637,55 +641,55 @@ textarea {
   margin: auto;
   line-height: 2;
   color: #666;
-  font-size: 14px
+  font-size: 14px;
 }
 
 .reveal {
   opacity: 0;
   transform: translateY(35px);
-  transition: .9s ease
+  transition: 0.9s ease;
 }
 
 .reveal.shown {
   opacity: 1;
-  transform: none
+  transform: none;
 }
 
 .feature {
   display: grid;
   grid-template-columns: 58% 42%;
   min-height: 760px;
-  background: #e9e5dc
+  background: #e9e5dc;
 }
 
 .photo-window {
-  overflow: hidden
+  overflow: hidden;
 }
 
 .photo {
   height: 100%;
-  background: url('/images/hero.png') center/cover
+  background: url('/images/hero.png') center/cover;
 }
 
 .main-photo {
   background-position: 70% center;
-  transition: transform 1.5s
+  transition: transform 1.5s;
 }
 
 .photo-window:hover .main-photo {
-  transform: scale(1.04)
+  transform: scale(1.04);
 }
 
 .feature-copy {
-  padding: 140px 7vw
+  padding: 140px 7vw;
 }
 
 .feature-copy h2 {
   font-size: clamp(60px, 7vw, 100px);
-  line-height: .88;
+  line-height: 0.88;
   font-weight: 300;
-  letter-spacing: -.06em;
-  margin: 50px 0
+  letter-spacing: -0.06em;
+  margin: 50px 0;
 }
 
 .feature-copy p {
@@ -693,73 +697,73 @@ textarea {
   color: #62645f;
   line-height: 2;
   max-width: 390px;
-  margin-bottom: 55px
+  margin-bottom: 55px;
 }
 
 .feature-copy a {
   border-color: #777;
-  gap: 70px
+  gap: 70px;
 }
 
 .booking-band {
   background: #26342d;
   color: #fff;
   padding: 130px 10vw;
-  text-align: center
+  text-align: center;
 }
 
-.booking-band>p {
+.booking-band > p {
   font-size: 10px;
-  letter-spacing: .3em
+  letter-spacing: 0.3em;
 }
 
 .booking-band a {
-  margin: 45px auto 0
+  margin: 45px auto 0;
 }
 
 .page-hero {
   padding: 110px 9vw 90px;
-  border-bottom: 1px solid var(--line)
+  border-bottom: 1px solid var(--line);
 }
 
 .page-hero span {
   font-size: 10px;
-  letter-spacing: .3em
+  letter-spacing: 0.3em;
 }
 
 .page-hero h1 {
   font-family: var(--serif);
   font-size: clamp(55px, 8vw, 110px);
   font-weight: 500;
-  margin: 15px 0
+  margin: 15px 0;
 }
 
 .page-hero p {
-  color: #666
+  color: #666;
 }
 
 .rooms {
-  padding: 80px 8vw 140px
+  padding: 80px 8vw 140px;
 }
 
 .room-card {
   display: grid;
   grid-template-columns: 58% 42%;
   min-height: 500px;
-  margin-bottom: 100px
+  margin-bottom: 100px;
 }
 
 .room-card:nth-child(even) {
-  grid-template-columns: 42% 58%
+  grid-template-columns: 42% 58%;
 }
 
 .room-card:nth-child(even) .room-img {
-  order: 2
+  order: 2;
 }
 
 .room-img {
   background: url('/images/hero.png') center/cover;
-  position: relative
+  position: relative;
 }
 
 .room-img span {
@@ -768,60 +772,60 @@ textarea {
   left: 20px;
   color: white;
   font-family: var(--serif);
-  font-size: 30px
+  font-size: 30px;
 }
 
-.room-card>div:last-child {
+.room-card > div:last-child {
   padding: 70px 6vw;
   display: flex;
   flex-direction: column;
-  align-items: flex-start
+  align-items: flex-start;
 }
 
 .room-card p {
   font-size: 10px;
-  letter-spacing: .2em
+  letter-spacing: 0.2em;
 }
 
 .room-card h2 {
   font-size: 40px;
   font-weight: 300;
-  margin: 15px 0
+  margin: 15px 0;
 }
 
 .room-card small {
-  color: #777
+  color: #777;
 }
 
 .room-card b {
   font-size: 22px;
-  margin-top: auto
+  margin-top: auto;
 }
 
 .room-card b i {
   font-size: 11px;
-  font-weight: 400
+  font-weight: 400;
 }
 
 .room-card a {
   font-size: 12px;
   border-bottom: 1px solid;
   padding: 12px 0;
-  margin-top: 25px
+  margin-top: 25px;
 }
 
 .reserve-layout {
   padding: 80px 9vw 140px;
   display: grid;
   grid-template-columns: minmax(0, 620px) 1fr;
-  gap: 10vw
+  gap: 10vw;
 }
 
 .reserve-form,
 .auth-form {
   display: flex;
   flex-direction: column;
-  gap: 28px
+  gap: 28px;
 }
 
 .reserve-form label,
@@ -830,7 +834,7 @@ textarea {
   flex-direction: column;
   gap: 10px;
   font-size: 12px;
-  color: #545952
+  color: #545952;
 }
 
 .reserve-form input,
@@ -843,56 +847,56 @@ textarea {
   border-bottom: 1px solid var(--line);
   padding: 15px 0;
   background: transparent;
-  outline: 0
+  outline: 0;
 }
 
 .form-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 25px
+  gap: 25px;
 }
 
 .price-line {
   display: flex;
   justify-content: space-between;
   border-top: 1px solid var(--ink);
-  padding-top: 24px
+  padding-top: 24px;
 }
 
-.reserve-form>button,
-.auth-form>button,
+.reserve-form > button,
+.auth-form > button,
 .faq-form button {
   border: 0;
   background: var(--ink);
   color: #fff;
   padding: 20px;
-  cursor: pointer
+  cursor: pointer;
 }
 
-.reserve-form>small {
+.reserve-form > small {
   text-align: center;
-  color: #777
+  color: #777;
 }
 
 .reserve-layout aside {
   border-left: 1px solid var(--line);
-  padding-left: 6vw
+  padding-left: 6vw;
 }
 
 .aside-photo {
   height: 280px;
   background: url('/images/hero.png') 75% center/cover;
-  margin-bottom: 35px
+  margin-bottom: 35px;
 }
 
 .reserve-layout aside p {
   font-size: 12px;
-  color: #777
+  color: #777;
 }
 
 .success {
   text-align: center;
-  padding: 70px 20px
+  padding: 70px 20px;
 }
 
 .success span {
@@ -902,20 +906,20 @@ textarea {
   height: 60px;
   border: 1px solid #738076;
   border-radius: 50%;
-  font-size: 24px
+  font-size: 24px;
 }
 
 .faq-wrap {
   max-width: 1050px;
   margin: auto;
-  padding: 80px 30px 150px
+  padding: 80px 30px 150px;
 }
 
 .faq-head {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 30px
+  margin-bottom: 30px;
 }
 
 .faq-head button {
@@ -923,87 +927,87 @@ textarea {
   background: transparent;
   display: flex;
   gap: 8px;
-  align-items: center
+  align-items: center;
 }
 
 .faq-head svg {
-  width: 16px
+  width: 16px;
 }
 
 .accordion article {
-  border-top: 1px solid var(--line)
+  border-top: 1px solid var(--line);
 }
 
 .accordion article:last-child {
-  border-bottom: 1px solid var(--line)
+  border-bottom: 1px solid var(--line);
 }
 
-.accordion article>button {
+.accordion article > button {
   width: 100%;
   border: 0;
   background: transparent;
   padding: 30px 10px;
   display: grid;
   grid-template-columns: 90px 1fr 24px;
-  text-align: left
+  text-align: left;
 }
 
 .accordion button span {
   font-size: 11px;
-  color: #728074
+  color: #728074;
 }
 
 .accordion button b {
-  font-weight: 400
+  font-weight: 400;
 }
 
 .accordion svg {
-  transition: .3s
+  transition: 0.3s;
 }
 
-.accordion article>div {
+.accordion article > div {
   max-height: 0;
   overflow: hidden;
-  transition: .35s;
-  padding: 0 100px
+  transition: 0.35s;
+  padding: 0 100px;
 }
 
-.accordion article.opened>div {
+.accordion article.opened > div {
   max-height: 180px;
-  padding-bottom: 30px
+  padding-bottom: 30px;
 }
 
 .accordion article.opened svg {
-  transform: rotate(180deg)
+  transform: rotate(180deg);
 }
 
 .accordion p {
   color: #666;
-  line-height: 1.8
+  line-height: 1.8;
 }
 
 .faq-form {
   display: grid;
   grid-template-columns: 120px 1fr;
   margin: 20px 0 50px;
-  gap: 15px
+  gap: 15px;
 }
 
 .faq-form textarea {
   grid-column: 1/3;
-  min-height: 100px
+  min-height: 100px;
 }
 
 .faq-form button {
   grid-column: 2;
   justify-self: end;
-  width: 150px
+  width: 150px;
 }
 
 .mypage {
   max-width: 980px;
   margin: auto;
-  padding: 80px 30px 140px
+  padding: 80px 30px 140px;
 }
 
 .profile {
@@ -1012,26 +1016,26 @@ textarea {
   align-items: center;
   border-bottom: 1px solid var(--line);
   padding-bottom: 45px;
-  margin-bottom: 70px
+  margin-bottom: 70px;
 }
 
-.profile>span {
+.profile > span {
   width: 64px;
   height: 64px;
   border-radius: 50%;
   background: #d8ddd7;
   display: grid;
   place-items: center;
-  font-size: 22px
+  font-size: 22px;
 }
 
 .profile h3,
 .profile p {
-  margin: 4px
+  margin: 4px;
 }
 
-.mypage>h2 small {
-  font-size: 13px
+.mypage > h2 small {
+  font-size: 13px;
 }
 
 .booking-card {
@@ -1039,100 +1043,102 @@ textarea {
   grid-template-columns: 260px 1fr;
   gap: 35px;
   padding: 30px 0;
-  border-bottom: 1px solid var(--line)
+  border-bottom: 1px solid var(--line);
 }
 
 .booking-thumb {
   background: url('/images/hero.png') 78% center/cover;
-  height: 170px
+  height: 170px;
 }
 
 .booking-card span {
   font-size: 11px;
-  color: #5b745f
+  color: #5b745f;
 }
 
 .booking-card h3 {
   font-size: 24px;
-  font-weight: 400
+  font-weight: 400;
 }
 
 .empty {
   padding: 100px;
   text-align: center;
-  border: 1px solid var(--line)
+  border: 1px solid var(--line);
 }
 
 .empty a {
   display: inline-block;
   margin-top: 20px;
   border-bottom: 1px solid;
-  padding: 8px
+  padding: 8px;
 }
 
 .empty.compact {
-  padding: 50px
+  padding: 50px;
 }
 
 .auth-page {
   min-height: calc(100vh - 94px);
   display: grid;
-  grid-template-columns: 52% 48%
+  grid-template-columns: 52% 48%;
 }
 
 .auth-visual {
-  background: linear-gradient(#0002, #0004), url('/images/hero.png') 72% center/cover;
+  background:
+    linear-gradient(#0002, #0004),
+    url('/images/hero.png') 72% center/cover;
   display: flex;
   align-items: flex-end;
   padding: 55px;
   color: white;
   font-size: 10px;
-  letter-spacing: .25em
+  letter-spacing: 0.25em;
 }
 
 .auth-visual.signup {
-  background-position: 25% center
+  background-position: 25% center;
 }
 
 .auth-box {
-  padding: 10vh 9vw
+  padding: 10vh 9vw;
 }
 
-.auth-box>p,
-.simple-auth>p {
+.auth-box > p,
+.simple-auth > p {
   font-size: 10px;
-  letter-spacing: .3em
+  letter-spacing: 0.3em;
 }
 
 .auth-box h1,
 .simple-auth h1 {
   font-weight: 300;
   font-size: 38px;
-  margin-bottom: 55px
+  margin-bottom: 55px;
 }
 
 .auth-form .error {
   color: #a64437;
-  font-size: 12px
+  font-size: 12px;
 }
 
 .auth-links {
   display: flex;
   justify-content: space-between;
-  font-size: 12px
+  font-size: 12px;
 }
 
-.auth-form>p,
-.auth-form>small {
+.auth-form > p,
+.auth-form > small {
   text-align: center;
   color: #777;
-  font-size: 12px
+  font-size: 12px;
 }
 
 .simple-auth {
   max-width: 550px;
   margin: 100px auto;
-  padding: 0 30px
+  padding: 0 30px;
 }
 
 footer {
@@ -1143,34 +1149,34 @@ footer {
   grid-template-columns: 2fr 2fr 1fr;
   gap: 30px;
   font-size: 11px;
-  line-height: 1.8
+  line-height: 1.8;
 }
 
 footer .brand {
-  color: #fff
+  color: #fff;
 }
 
 footer div:nth-child(3) {
   display: flex;
-  flex-direction: column
+  flex-direction: column;
 }
 
-footer>small {
+footer > small {
   grid-column: 1/4;
   border-top: 1px solid #ffffff1c;
   padding-top: 30px;
-  margin-top: 30px
+  margin-top: 30px;
 }
 
-@media(max-width:800px) {
+@media (max-width: 800px) {
   .header {
     height: 74px;
-    padding: 0 22px
+    padding: 0 22px;
   }
 
   .menu {
     display: block;
-    z-index: 2
+    z-index: 2;
   }
 
   .header nav {
@@ -1181,32 +1187,32 @@ footer>small {
     color: white;
     flex-direction: column;
     justify-content: center;
-    font-size: 18px
+    font-size: 18px;
   }
 
   .header nav.open {
-    display: flex
+    display: flex;
   }
 
   .header nav a {
-    padding: 10px
+    padding: 10px;
   }
 
   .home-hero {
-    min-height: 650px
+    min-height: 650px;
   }
 
   .hero-copy {
     left: 7vw;
-    top: 47%
+    top: 47%;
   }
 
   .hero-copy h1 {
-    font-size: 42px
+    font-size: 42px;
   }
 
   .hero-index {
-    display: none
+    display: none;
   }
 
   .feature,
@@ -1214,94 +1220,94 @@ footer>small {
   .room-card:nth-child(even),
   .reserve-layout,
   .auth-page {
-    grid-template-columns: 1fr
+    grid-template-columns: 1fr;
   }
 
   .photo-window {
-    height: 480px
+    height: 480px;
   }
 
   .feature-copy {
-    padding: 90px 9vw
+    padding: 90px 9vw;
   }
 
   .feature-copy h2 {
-    font-size: 65px
+    font-size: 65px;
   }
 
   .room-card {
-    margin-bottom: 60px
+    margin-bottom: 60px;
   }
 
   .room-card:nth-child(even) .room-img {
-    order: 0
+    order: 0;
   }
 
   .room-img {
-    height: 420px
+    height: 420px;
   }
 
-  .room-card>div:last-child {
+  .room-card > div:last-child {
     padding: 45px 10px;
-    min-height: 330px
+    min-height: 330px;
   }
 
   .reserve-layout aside {
     border-left: 0;
     border-top: 1px solid var(--line);
-    padding: 50px 0 0
+    padding: 50px 0 0;
   }
 
   .auth-visual {
-    height: 38vh
+    height: 38vh;
   }
 
   .auth-box {
-    padding: 70px 9vw
+    padding: 70px 9vw;
   }
 
   .page-hero {
-    padding: 80px 7vw 60px
+    padding: 80px 7vw 60px;
   }
 
   .booking-card {
-    grid-template-columns: 1fr
+    grid-template-columns: 1fr;
   }
 
   .empty {
-    padding: 60px 20px
+    padding: 60px 20px;
   }
 
   footer {
-    grid-template-columns: 1fr
+    grid-template-columns: 1fr;
   }
 
-  footer>small {
-    grid-column: 1
+  footer > small {
+    grid-column: 1;
   }
 
   .faq-form {
-    grid-template-columns: 1fr
+    grid-template-columns: 1fr;
   }
 
   .faq-form textarea,
   .faq-form button {
-    grid-column: 1
+    grid-column: 1;
   }
 
-  .accordion article>button {
-    grid-template-columns: 65px 1fr 20px
+  .accordion article > button {
+    grid-template-columns: 65px 1fr 20px;
   }
 
-  .accordion article>div {
-    padding: 0 30px
+  .accordion article > div {
+    padding: 0 30px;
   }
 
-  .accordion article.opened>div {
-    padding-bottom: 25px
+  .accordion article.opened > div {
+    padding-bottom: 25px;
   }
 
   .intro {
-    padding: 110px 7vw
+    padding: 110px 7vw;
   }
 }
