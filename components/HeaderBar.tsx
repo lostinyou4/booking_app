@@ -29,11 +29,16 @@ export default function HeaderBar({ light = false, loggedIn }: { light?: boolean
     return () => window.removeEventListener('scroll', check);
   }, []);
 
+  // the open menu covers the screen: Escape closes it, and the page behind it stays put
   useEffect(() => {
     if (!open) return;
     const close = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
     document.addEventListener('keydown', close);
-    return () => document.removeEventListener('keydown', close);
+    document.documentElement.classList.add('menu-lock');
+    return () => {
+      document.removeEventListener('keydown', close);
+      document.documentElement.classList.remove('menu-lock');
+    };
   }, [open]);
 
   async function logout() {
@@ -65,9 +70,10 @@ export default function HeaderBar({ light = false, loggedIn }: { light?: boolean
           {open ? <X /> : <Menu />}
         </button>
         <nav id="site-nav" className={open ? 'open' : ''}>
-          {links.map(([href, label]) => (
+          {links.map(([href, label], i) => (
             <Link
               className={isActive(href) ? 'active' : ''}
+              style={{ '--i': i } as React.CSSProperties}
               aria-current={path === href ? 'page' : isActive(href) ? 'true' : undefined}
               href={href}
               key={href}
@@ -80,13 +86,20 @@ export default function HeaderBar({ light = false, loggedIn }: { light?: boolean
             <button
               type="button"
               className="login-pill"
-              style={{ background: 'none', cursor: 'pointer', color: 'inherit' }}
+              style={
+                {
+                  background: 'none',
+                  cursor: 'pointer',
+                  color: 'inherit',
+                  '--i': links.length,
+                } as React.CSSProperties
+              }
               onClick={logout}
             >
               LOGOUT
             </button>
           ) : (
-            <Link href="/login" className="login-pill">
+            <Link href="/login" className="login-pill" style={{ '--i': links.length } as React.CSSProperties}>
               LOGIN
             </Link>
           )}

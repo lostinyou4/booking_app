@@ -1031,14 +1031,21 @@ html {
 }
 
 .accordion article > div {
-  max-height: 0;
-  overflow: hidden;
-  transition: 0.35s;
+  display: grid;
+  grid-template-rows: 0fr;
+  transition:
+    grid-template-rows 0.35s,
+    padding 0.35s;
   padding: 0 100px;
 }
 
+.accordion article > div > div {
+  min-height: 0;
+  overflow: hidden;
+}
+
 .accordion article.opened > div {
-  max-height: 180px;
+  grid-template-rows: 1fr;
   padding-bottom: 30px;
 }
 
@@ -1049,6 +1056,8 @@ html {
 .accordion p {
   color: #666;
   line-height: 1.8;
+  white-space: pre-line;
+  word-break: keep-all;
 }
 
 .faq-form {
@@ -1262,8 +1271,11 @@ footer > small {
     z-index: 2;
   }
 
+  /* the menu opens as a dark circle growing out of the menu button, and its items rise into place one by one
+     (--i is set in HeaderBar). Closing shrinks the circle back. --menu-x/--menu-y: the menu button's centre */
   .header nav {
-    display: none;
+    --menu-x: calc(100% - 40px);
+    --menu-y: calc(var(--header-h) / 2);
     position: fixed;
     inset: 0;
     background: #1d2822;
@@ -1271,14 +1283,41 @@ footer > small {
     flex-direction: column;
     justify-content: center;
     font-size: 18px;
+    visibility: hidden;
+    clip-path: circle(0 at var(--menu-x) var(--menu-y));
+    transition:
+      clip-path 0.5s cubic-bezier(0.65, 0, 0.35, 1),
+      visibility 0s linear 0.5s;
   }
 
   .header nav.open {
-    display: flex;
+    visibility: visible;
+    clip-path: circle(150vmax at var(--menu-x) var(--menu-y));
+    transition: clip-path 0.65s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+
+  .header nav > * {
+    opacity: 0;
+    transform: translateY(32px);
+    transition:
+      opacity 0.2s ease,
+      transform 0.2s ease;
+  }
+
+  .header nav.open > * {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.5s ease calc(0.2s + var(--i, 0) * 0.07s),
+      transform 0.8s cubic-bezier(0.2, 0.75, 0.2, 1) calc(0.2s + var(--i, 0) * 0.07s);
   }
 
   .header nav a {
     padding: 10px;
+  }
+
+  html.menu-lock {
+    overflow: hidden;
   }
 
   .home-hero {
@@ -1307,7 +1346,7 @@ footer > small {
   }
 
   .photo-window {
-    height: 480px;
+    height: 360px;
   }
 
   .feature-copy {
@@ -1327,7 +1366,7 @@ footer > small {
   }
 
   .room-img {
-    height: 420px;
+    height: 300px;
   }
 
   .room-card > div:last-child {
@@ -2197,6 +2236,11 @@ footer > small {
     scroll-snap-align: start;
   }
 
+  /* lower than the 4:5 of wide screens, so a card fits beside its text on a phone */
+  .room-tile .room-photo {
+    aspect-ratio: 1 / 1;
+  }
+
   .room-tile h3 {
     font-size: 22px;
   }
@@ -2234,7 +2278,7 @@ footer > small {
     grid-template-rows: none;
     grid-auto-flow: column;
     grid-auto-columns: 86%;
-    height: 290px;
+    height: 250px;
     min-height: 0;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
@@ -2543,11 +2587,78 @@ footer > small {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .header nav,
+  .header nav.open,
+  .header nav > *,
+  .header nav.open > * {
+    transition: none;
+  }
+
+  .header nav > * {
+    opacity: 1;
+    transform: none;
+  }
+
   .rise-line > span,
   .room-img.in-view,
   .room-img.in-view .room-photo img {
     opacity: 1;
     transform: none;
     transition: none;
+  }
+}
+
+/* loading screen (app/loading.tsx): a white ring with a quarter cut away, turning. It fades in after a moment,
+   so a quick page change does not flash it */
+.page-loading {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  background: #1d2822;
+  animation: loading-in 0.35s ease 0.12s both;
+}
+
+.page-loading svg {
+  width: 52px;
+  height: 52px;
+  animation: loading-spin 0.9s linear infinite;
+}
+
+.page-loading circle {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 6;
+  stroke-linecap: round;
+  /* the ring is 2π × 20 ≈ 125.7 long: 94 drawn, the rest left open */
+  stroke-dasharray: 94 32;
+}
+
+/* read out by screen readers, not shown */
+.page-loading span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@keyframes loading-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes loading-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-loading svg {
+    animation-duration: 2.4s;
   }
 }

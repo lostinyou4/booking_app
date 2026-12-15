@@ -131,12 +131,8 @@ export default async function Home() {
 
         <section className="home-guide" aria-labelledby="home-guide-title">
           <div>
-            <span className="kicker">STAY GUIDE</span>
-            <h2 id="home-guide-title">
-              머무르기 전에
-              <br />
-              알아 두세요
-            </h2>
+            <Reveal className="kicker">STAY GUIDE</Reveal>
+            <RiseHeading lines={['머무르기 전에', '알아 두세요']} id="home-guide-title" />
             <dl>
               <div>
                 <dt>체크인</dt>
@@ -161,7 +157,7 @@ export default async function Home() {
             </dl>
           </div>
           <div className="home-location">
-            <span className="kicker">LOCATION</span>
+            <Reveal className="kicker">LOCATION</Reveal>
             <p>
               <MapPin aria-hidden="true" />
               {CONTACT.address}

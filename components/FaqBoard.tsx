@@ -140,15 +140,18 @@ export default function FaqBoard({ initialItems, loggedIn }: { initialItems: F[]
                 <b>{x.title}</b>
                 <ChevronDown aria-hidden="true" />
               </button>
-              {/* inert while closed: the panel is only squeezed to 0 height, its buttons must not take focus */}
+              {/* inert while closed: the panel is only squeezed to 0 height, its buttons must not take focus.
+                  The inner div is what gets squeezed, so an answer of any length opens fully. */}
               <div id={`faq-${x.id}`} inert={open !== x.id}>
-                <p>{x.content}</p>
-                {x.canEdit && (
-                  <aside>
-                    <button onClick={() => setEditing(x)}>수정</button>
-                    <button onClick={() => setDeleting(x)}>삭제</button>
-                  </aside>
-                )}
+                <div>
+                  <p>{x.content}</p>
+                  {x.canEdit && (
+                    <aside>
+                      <button onClick={() => setEditing(x)}>수정</button>
+                      <button onClick={() => setDeleting(x)}>삭제</button>
+                    </aside>
+                  )}
+                </div>
               </div>
             </article>
           ))}

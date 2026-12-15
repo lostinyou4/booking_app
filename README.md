@@ -18,6 +18,8 @@ npm run dev
 - `AUTH_SECRET`: 로그인 토큰 서명 키. `node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"`로 만든 값을 넣습니다. 운영 모드에서는 32자 미만이거나 예시 값이면 서버가 시작을 거부합니다. 바꾸면 기존 로그인은 모두 풀립니다.
 - `ADMIN_EMAIL`, `ADMIN_PASSWORD`(12자 이상), `ADMIN_NAME`: `npm run db:seed`가 이 계정을 관리자(`ADMIN`)로 만들거나 승격하고, 비밀번호를 이 값으로 맞춥니다. 관리자 비밀번호를 바꿀 때도 값을 고친 뒤 seed를 다시 실행하면 됩니다.
 
+seed는 기본 FAQ(`prisma/faqs.ts`) 중 같은 제목이 아직 없는 질문만 추가합니다. 관리자가 고친 답변은 덮어쓰지 않고, 지운 질문은 다시 생깁니다. 관리자 계정과 객실은 그대로 두고 FAQ만 채우려면 `npm run db:faqs`를 실행합니다.
+
 배포할 때는 `SITE_URL`(예: `https://stay.example.com`)도 넣어 주세요. 링크 미리보기 이미지 주소가 이 값으로 만들어집니다. Vercel에서는 비워 두면 프로젝트의 운영 도메인을 씁니다.
 
 로그인은 같은 IP·이메일 조합이 15분에 5번, 한 이메일이 15분에 20번 실패하면 잠시 막힙니다.
