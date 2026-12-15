@@ -12,13 +12,22 @@ const links = [
 ];
 
 /** The header's interactive part. Whether someone is logged in comes from the server (Header.tsx), so the first
- *  paint already shows LOGIN or LOGOUT instead of switching after a request. */
+ *  paint already shows LOGIN or LOGOUT instead of switching after a request. The header stays fixed at the top;
+ *  once the page scrolls it gets a solid background and a lower height. */
 export default function HeaderBar({ light = false, loggedIn }: { light?: boolean; loggedIn: boolean }) {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const path = usePathname();
   // a room's own page belongs under STAY
   const isActive = (href: string) => path === href || (href === '/info' && path.startsWith('/rooms/'));
   const router = useRouter();
+
+  useEffect(() => {
+    const check = () => setScrolled(window.scrollY > 8);
+    check();
+    window.addEventListener('scroll', check, { passive: true });
+    return () => window.removeEventListener('scroll', check);
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -35,48 +44,54 @@ export default function HeaderBar({ light = false, loggedIn }: { light?: boolean
   }
 
   return (
-    <header className={`header ${light ? 'on-hero' : ''} ${open ? 'menu-open' : ''}`}>
-      <Link href="/" className="brand">
-        <span>SOOP</span>
-        <small>PRIVATE STAY</small>
-      </Link>
-      <button
-        type="button"
-        className="menu"
-        onClick={() => setOpen(!open)}
-        aria-label={open ? '메뉴 닫기' : '메뉴 열기'}
-        aria-expanded={open}
-        aria-controls="site-nav"
+    <>
+      {/* holds the header's place on pages that do not start with a full-screen photo */}
+      {!light && <div className="header-space" aria-hidden="true" />}
+      <header
+        className={`header ${light ? 'on-hero' : ''} ${scrolled ? 'is-scrolled' : ''} ${open ? 'menu-open' : ''}`}
       >
-        {open ? <X /> : <Menu />}
-      </button>
-      <nav id="site-nav" className={open ? 'open' : ''}>
-        {links.map(([href, label]) => (
-          <Link
-            className={isActive(href) ? 'active' : ''}
-            aria-current={path === href ? 'page' : isActive(href) ? 'true' : undefined}
-            href={href}
-            key={href}
-            onClick={() => setOpen(false)}
-          >
-            {label}
-          </Link>
-        ))}
-        {loggedIn ? (
-          <button
-            type="button"
-            className="login-pill"
-            style={{ background: 'none', cursor: 'pointer', color: 'inherit' }}
-            onClick={logout}
-          >
-            LOGOUT
-          </button>
-        ) : (
-          <Link href="/login" className="login-pill">
-            LOGIN
-          </Link>
-        )}
-      </nav>
-    </header>
+        <Link href="/" className="brand">
+          <span>SOOP</span>
+          <small>PRIVATE STAY</small>
+        </Link>
+        <button
+          type="button"
+          className="menu"
+          onClick={() => setOpen(!open)}
+          aria-label={open ? '메뉴 닫기' : '메뉴 열기'}
+          aria-expanded={open}
+          aria-controls="site-nav"
+        >
+          {open ? <X /> : <Menu />}
+        </button>
+        <nav id="site-nav" className={open ? 'open' : ''}>
+          {links.map(([href, label]) => (
+            <Link
+              className={isActive(href) ? 'active' : ''}
+              aria-current={path === href ? 'page' : isActive(href) ? 'true' : undefined}
+              href={href}
+              key={href}
+              onClick={() => setOpen(false)}
+            >
+              {label}
+            </Link>
+          ))}
+          {loggedIn ? (
+            <button
+              type="button"
+              className="login-pill"
+              style={{ background: 'none', cursor: 'pointer', color: 'inherit' }}
+              onClick={logout}
+            >
+              LOGOUT
+            </button>
+          ) : (
+            <Link href="/login" className="login-pill">
+              LOGIN
+            </Link>
+          )}
+        </nav>
+      </header>
+    </>
   );
 }

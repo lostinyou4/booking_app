@@ -8,10 +8,11 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import type { Swiper as SwiperInstance } from 'swiper';
 import './HomeHero.css';
 
+// slides 2 and 3 are room photos cut to the hero photo's size (public/images/hero-2, hero-3)
 const slides = [
-  { position: 'center center', label: '숲이 머무는 전경' },
-  { position: '72% center', label: '숲속 스테이의 휴식 공간' },
-  { position: '28% center', label: '고요한 숲의 풍경' },
+  { image: '/images/hero.webp', position: 'center center', label: '숲이 머무는 전경' },
+  { image: '/images/hero-2.webp', position: 'center center', label: '해 질 녘 산을 마주한 풀 빌라의 온수풀' },
+  { image: '/images/hero-3.webp', position: 'center center', label: '꽃이 핀 정원 너머의 가든 하우스' },
 ];
 
 export default function HomeHero() {
@@ -57,10 +58,10 @@ export default function HomeHero() {
         onSlideChange={(swiper) => setActiveSlide(swiper.realIndex)}
       >
         {slides.map((slide) => (
-          <SwiperSlide key={slide.position}>
+          <SwiperSlide key={slide.image}>
             <div
               className="hero-bg"
-              style={{ backgroundPosition: slide.position }}
+              style={{ backgroundImage: `url(${slide.image})`, backgroundPosition: slide.position }}
               role="img"
               aria-label={slide.label}
             />

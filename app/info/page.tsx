@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import PageHero from '@/components/PageHero';
+import InView from '@/components/InView';
 import RoomPhoto from '@/components/RoomPhoto';
 import Link from 'next/link';
 import { roomContent } from '@/lib/room-content';
@@ -26,10 +27,11 @@ export default async function Info() {
         <section className="rooms">
           {rooms.map((r, i) => (
             <article className="room-card" key={r.slug}>
-              <div className="room-img">
+              {/* the photo comes down into place when the card scrolls into view */}
+              <InView className="room-img">
                 <RoomPhoto photo={roomContent(r).photos[0]} sizes="(max-width: 800px) 100vw, 50vw" />
                 <span>{roomNumber(i)}</span>
-              </div>
+              </InView>
               <div>
                 <p>{r.subtitle.toUpperCase()}</p>
                 <h2>{r.name}</h2>

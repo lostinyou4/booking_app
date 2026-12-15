@@ -2,6 +2,7 @@ import Header from '@/components/Header';
 import HomeHero from '@/components/HomeHero';
 import Footer from '@/components/Footer';
 import Reveal from '@/components/Reveal';
+import RiseHeading from '@/components/RiseHeading';
 import RoomPhoto from '@/components/RoomPhoto';
 import RoomTile from '@/components/RoomTile';
 import Link from 'next/link';
@@ -13,6 +14,9 @@ import { EXTRA_GUEST_FEE, won } from '@/lib/stay';
 
 // the room list and prices come from the database on every visit
 export const dynamic = 'force-dynamic';
+
+// a fine dark check over the moments photo; false takes it away
+const MOMENTS_CHECK = true;
 
 const MOMENTS = [
   {
@@ -48,11 +52,9 @@ export default async function Home() {
         <section className="intro">
           <Reveal>
             <span className="kicker">A QUIET ESCAPE</span>
-            <h2>
-              머무는 것만으로
-              <br />
-              온전히 채워지는 휴식
-            </h2>
+          </Reveal>
+          <RiseHeading lines={['머무는 것만으로', '온전히 채워지는 휴식']} />
+          <Reveal>
             <p>
               바쁜 일상의 속도를 잠시 내려놓고, 숲의 온도와 빛의 결을 느껴보세요. SOOP은 오직 한 팀을 위한
               깊고 사적인 쉼을 준비합니다.
@@ -106,7 +108,10 @@ export default async function Home() {
           </section>
         )}
 
-        <section className="home-moments" aria-labelledby="home-moments-title">
+        <section
+          className={`home-moments ${MOMENTS_CHECK ? 'has-check' : ''}`}
+          aria-labelledby="home-moments-title"
+        >
           <Reveal className="section-head">
             <div>
               <span className="kicker">SLOW MOMENTS</span>
@@ -174,11 +179,7 @@ export default async function Home() {
 
         <section className="booking-band">
           <p>YOUR PRIVATE MOMENT</p>
-          <h2>
-            가장 고요한 하루를
-            <br />
-            미리 만나보세요.
-          </h2>
+          <RiseHeading lines={['가장 고요한 하루를', '미리 만나보세요.']} />
           <Link href="/reservation">
             예약 가능일 확인 <ArrowUpRight aria-hidden="true" />
           </Link>
