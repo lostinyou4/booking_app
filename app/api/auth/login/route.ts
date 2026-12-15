@@ -16,7 +16,8 @@ export const POST = route(async (req: Request) => {
 
   const keys = loginKeys(req, email);
   const wait = blockedFor(keys);
-  if (wait) return fail(`로그인 시도가 너무 많습니다. ${Math.ceil(wait / 60)}분 뒤에 다시 시도해 주세요.`, 429);
+  if (wait)
+    return fail(`로그인 시도가 너무 많습니다. ${Math.ceil(wait / 60)}분 뒤에 다시 시도해 주세요.`, 429);
 
   const user = await db.user.findUnique({ where: { email } });
   const ok = await bcrypt.compare(password, user?.password ?? (await decoy));

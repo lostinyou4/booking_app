@@ -22,7 +22,11 @@ export const loginSchema = z.object({
 
 export const signupSchema = z.object({
   email: emailField,
-  name: z.string('이름을 입력해 주세요.').trim().min(1, '이름을 입력해 주세요.').max(30, '이름은 30자까지 입력할 수 있습니다.'),
+  name: z
+    .string('이름을 입력해 주세요.')
+    .trim()
+    .min(1, '이름을 입력해 주세요.')
+    .max(30, '이름은 30자까지 입력할 수 있습니다.'),
   phone: z
     .string()
     .trim()
@@ -47,5 +51,10 @@ export const faqCreateSchema = z.object({
 
 export const faqUpdateSchema = z.object({
   title: faqTitle,
-  content: z.string().trim().min(1, '답변을 입력해 주세요.').max(2000, '답변은 2000자까지 입력할 수 있습니다.').optional(),
+  content: z
+    .string()
+    .trim()
+    .min(1, '답변을 입력해 주세요.')
+    .max(2000, '답변은 2000자까지 입력할 수 있습니다.')
+    .optional(),
 });
