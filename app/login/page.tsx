@@ -1,6 +1,11 @@
 import Header from '@/components/Header';
 import AuthForm from '@/components/AuthForm';
-export default function Login() {
+import { safeNext } from '@/lib/safe-next';
+
+type Search = { searchParams: Promise<{ next?: string | string[]; joined?: string }> };
+
+export default async function Login({ searchParams }: Search) {
+  const { next, joined } = await searchParams;
   return (
     <>
       <Header />
@@ -11,7 +16,12 @@ export default function Login() {
         <div className="auth-box">
           <p>WELCOME BACK</p>
           <h1>다시 만나 반가워요.</h1>
-          <AuthForm mode="login" />
+          {joined && (
+            <p className="auth-notice" role="status">
+              가입이 완료되었습니다. 로그인해 주세요.
+            </p>
+          )}
+          <AuthForm mode="login" next={safeNext(next)} />
         </div>
       </main>
     </>

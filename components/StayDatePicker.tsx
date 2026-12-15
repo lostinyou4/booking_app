@@ -5,6 +5,9 @@ import { DayPicker, type DateRange } from 'react-day-picker';
 import { format } from 'date-fns';
 import { ko } from 'date-fns/locale';
 import 'react-day-picker/style.css';
+import { MAX_DAYS_AHEAD, MAX_NIGHTS } from '@/lib/stay';
+
+const DAY = 86_400_000;
 export default function StayDatePicker({ onChange }: { onChange: (range: DateRange | undefined) => void }) {
   const [range, setRange] = useState<DateRange>();
   const [open, setOpen] = useState(false);
@@ -40,7 +43,10 @@ export default function StayDatePicker({ onChange }: { onChange: (range: DateRan
             mode="range"
             selected={range}
             onSelect={select}
-            disabled={{ before: new Date() }}
+            // min 1: the first click picks only the check-in day (with 0 it set both days and the picker closed)
+            min={1}
+            max={MAX_NIGHTS}
+            disabled={[{ before: new Date() }, { after: new Date(Date.now() + MAX_DAYS_AHEAD * DAY) }]}
             locale={ko}
             numberOfMonths={1}
             showOutsideDays

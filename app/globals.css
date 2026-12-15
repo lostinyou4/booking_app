@@ -1311,3 +1311,164 @@ footer > small {
     padding: 110px 7vw;
   }
 }
+
+/* booking: guest hint, price breakdown, status, actions, admin list, account recovery */
+.label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.label-row small {
+  font-size: 11px;
+  color: #8a8d86;
+}
+
+.price-note {
+  margin: -18px 0 0;
+  text-align: right;
+  font-size: 12px;
+  color: #777;
+}
+
+.reserve-form .error {
+  margin: 0;
+  color: #a64437;
+  font-size: 12px;
+}
+
+.success .text-link,
+.recover-call {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 6px 2px;
+  border-bottom: 1px solid;
+}
+
+.status {
+  display: inline-block;
+  padding: 3px 9px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+
+.status.status-pending {
+  color: #8a6d2b;
+}
+
+.status.status-confirmed {
+  color: #3f6b48;
+}
+
+.status.status-cancelled {
+  color: #8b8b85;
+}
+
+.booking-card.is-cancelled {
+  opacity: 0.6;
+}
+
+.booking-card p {
+  margin: 6px 0 14px;
+  font-size: 14px;
+  color: #545952;
+}
+
+.booking-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.booking-actions button {
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: #fff;
+  padding: 10px 18px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.booking-actions button.ghost {
+  background: transparent;
+  color: var(--ink);
+}
+
+.booking-actions button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+.admin-bookings {
+  margin-bottom: 70px;
+}
+
+.admin-bookings h2 small {
+  font-size: 13px;
+}
+
+.admin-bookings article {
+  display: grid;
+  grid-template-columns: 90px 1fr auto;
+  gap: 20px;
+  align-items: center;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.admin-bookings article .status {
+  justify-self: start;
+}
+
+.admin-bookings h3 {
+  margin: 0 0 6px;
+  font-size: 18px;
+  font-weight: 400;
+}
+
+.admin-bookings h3 small {
+  margin-left: 8px;
+  font-size: 13px;
+  color: #545952;
+}
+
+.admin-bookings p {
+  word-break: keep-all;
+  margin: 2px 0;
+  font-size: 13px;
+  color: #545952;
+}
+
+.admin-bookings .booking-actions {
+  margin-top: 0;
+}
+
+.recover-note {
+  word-break: keep-all;
+  border: 1px solid var(--line);
+  padding: 30px;
+  margin-bottom: 30px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: #545952;
+}
+
+.recover-note p {
+  margin: 0;
+}
+
+.auth-box > p.auth-notice {
+  margin: -30px 0 24px;
+  font-size: 13px;
+  letter-spacing: 0;
+  color: #3f6b48;
+}
+
+@media (max-width: 800px) {
+  .admin-bookings article {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+}

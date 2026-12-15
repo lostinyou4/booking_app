@@ -32,6 +32,7 @@ model Room {
   subtitle String
   description String
   capacity Int
+  baseGuests Int @default(2) // guests included in the price; each extra guest pays EXTRA_GUEST_FEE a night
   price Int
   features String[]
   bookings Booking[]

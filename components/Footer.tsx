@@ -1,4 +1,6 @@
 import Link from 'next/link';
+import { CONTACT } from '@/lib/site';
+
 export default function Footer() {
   return (
     <footer>
@@ -7,9 +9,9 @@ export default function Footer() {
         <small>PRIVATE STAY</small>
       </div>
       <p>
-        강원도 평창군 고요길 27 · 033-000-0000
+        {CONTACT.address} · <a href={CONTACT.tel}>{CONTACT.phone}</a>
         <br />
-        사업자등록번호 000-00-00000
+        사업자등록번호 {CONTACT.businessNumber}
       </p>
       <div>
         <Link href="/info">Stay</Link>

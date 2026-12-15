@@ -58,3 +58,21 @@ export const faqUpdateSchema = z.object({
     .max(2000, '답변은 2000자까지 입력할 수 있습니다.')
     .optional(),
 });
+
+const stayDay = (missing: string) => z.string(missing).trim().min(1, missing);
+
+/** Shape only: the dates and the guest count are checked against the calendar and the room in the route. */
+export const bookingSchema = z.object({
+  room: z.string('객실을 선택해 주세요.').trim().min(1, '객실을 선택해 주세요.').max(60),
+  checkIn: stayDay('체크인 날짜를 선택해 주세요.'),
+  checkOut: stayDay('체크아웃 날짜를 선택해 주세요.'),
+  guests: z.coerce
+    .number('인원을 선택해 주세요.')
+    .int('인원을 다시 선택해 주세요.')
+    .min(1, '인원을 다시 선택해 주세요.')
+    .max(20, '인원을 다시 선택해 주세요.'),
+});
+
+export const bookingUpdateSchema = z.object({
+  status: z.enum(['CONFIRMED', 'CANCELLED'], '바꿀 예약 상태를 확인해 주세요.'),
+});
